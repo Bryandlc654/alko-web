@@ -10,6 +10,8 @@ const remotePatterns = [{ protocol: "https", hostname: "raw.githubusercontent.co
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Carpeta autocontenida (.next/standalone) para desplegar en el servidor con solo Node.
+  output: "standalone",
   outputFileTracingRoot: __dirname,
   serverExternalPackages: ["mysql2", "bcryptjs"],
   poweredByHeader: false,
