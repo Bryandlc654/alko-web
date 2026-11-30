@@ -28,7 +28,7 @@ interface Sent {
 /**
  * Formulario «Cuéntanos tu proyecto» (pensado para ir sobre fondo oscuro).
  *
- * Se envía a /api/contacto (que lo guarda en Fluent Forms). Solo son obligatorios el tipo de
+ * Se envía a /api/contacto (que lo guarda en el CRM del panel y avisa por correo). Solo son obligatorios el tipo de
  * proyecto, el nombre y un teléfono o email; el resto es opcional.
  */
 export default function ContactForm({

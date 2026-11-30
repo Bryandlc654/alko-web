@@ -14,10 +14,10 @@ import type {
 /**
  * Contenido por defecto.
  *
- * Respaldo cuando WordPress no está configurado o todavía no tiene entradas
+ * Respaldo cuando la base de datos del panel no responde o todavía no tiene entradas
  * publicadas. Reproduce el contenido original del sitio estático (con slugs y
  * contenido de detalle) para que todas las rutas funcionen desde el primer
- * momento. En cuanto el CMS tenga contenido, la capa de datos lo reemplaza.
+ * momento. En cuanto el panel tenga contenido, la capa de datos lo reemplaza.
  *
  * Todas las imágenes son locales (carpeta /public) para no depender de hosts
  * externos y mantener la optimización de next/image.
@@ -1382,15 +1382,17 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linkedin: "",
   facebook: "https://www.facebook.com/alkoreformas/",
   instagram: "https://www.instagram.com/alkoreformas",
+  // Brevo (SMTP relay). El usuario y la clave SMTP salen de Brevo › SMTP & API › SMTP y se
+  // guardan desde /admin/ajustes. Remitente y destinatarios como en la web WordPress anterior.
   smtp: {
     enabled: false,
-    host: "smtp.hostinger.com",
-    port: 465,
-    user: "notificaciones@alkoreformas.com",
+    host: "smtp-relay.brevo.com",
+    port: 587,
+    user: "",
     password: "",
-    from: '"ALKO Reformas" <notificaciones@alkoreformas.com>',
-    to: "info@alkoreformas.com",
-    secure: true,
+    from: '"Alko Reformas" <presupuesto@alkoreformas.com>',
+    to: "presupuesto@alkoreformas.com, proyecto@alkoreformas.com",
+    secure: false,
   },
 };
 

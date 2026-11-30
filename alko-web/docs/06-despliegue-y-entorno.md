@@ -10,36 +10,30 @@
 
 ## 2. Variables de Entorno (`.env.local`)
 
-Crea un archivo `.env.local` en la raíz de `alko-web` tomando como plantilla el archivo `.env.example`:
+Crea un archivo `.env.local` en la raíz de `alko-web` a partir de [`.env.example`](../.env.example), que es la referencia completa:
 
-```bash
-# URL canónica del sitio web
-NEXT_PUBLIC_SITE_URL="https://www.alko.es"
+| Variable | Obligatoria | Uso |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Sí | Dominio canónico: `https://alkoreformas.com` |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Sí | MySQL del panel (contenido, leads, usuarios, candidaturas) |
+| `ADMIN_JWT_SECRET` | Sí | Firma de la sesión del panel (mínimo 32 caracteres) |
+| `ADMIN_INITIAL_PASSWORD` | Primer arranque | Contraseña inicial del usuario admin (mínimo 12 caracteres) |
+| `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_MEDIA_BRANCH` | Para subir imágenes | Las imágenes del panel se guardan en la rama `media` del repositorio |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | Para el asistente | Chat de la web |
 
-# Secreto para firma de tokens JWT (HS256)
-# Recomendado generar una clave segura aleatoria de al menos 32 caracteres
-JWT_SECRET="genera_una_clave_secreta_fuerte_de_32_o_mas_caracteres"
+La web ya no usa WordPress: no hacen falta `WP_API_URL` ni los ids de Fluent Forms.
 
-# Conexión a Base de Datos MySQL
-DB_HOST="193.203.175.226"
-DB_PORT="3306"
-DB_USER="u560058480_adminalko"
-DB_PASSWORD="TU_CONTRASENA_SEGURA"
-DB_NAME="u560058480_alkoeditor"
+### Correo de avisos de presupuesto (Brevo)
 
-# Usuario administrador de inicialización (Primer arranque)
-ADMIN_USER="admin"
-ADMIN_PASSWORD="TU_CONTRASENA_INICIAL"
+No va en variables de entorno: se configura en **/admin/ajustes › SMTP** y se guarda en la base de datos.
 
-# (Opcional) Configuración SMTP por entorno si no se gestiona desde el panel
-# SMTP_HOST="smtp.hostinger.com"
-# SMTP_PORT="465"
-# SMTP_SECURE="true"
-# SMTP_USER="notificaciones@alko.es"
-# SMTP_PASS="tu_clave_smtp"
-# SMTP_FROM="ALKO Web <notificaciones@alko.es>"
-# SMTP_TO="info@alko.es"
-```
+- Servidor `smtp-relay.brevo.com`, puerto `587` (STARTTLS).
+- Usuario: el login SMTP de Brevo (`xxxx@smtp-brevo.com`). Clave: una **clave SMTP** de Brevo › SMTP & API › SMTP (no la API key).
+- Remitente: una dirección de un dominio autenticado en Brevo (p. ej. `presupuesto@alkoreformas.com`).
+- Destinatarios: uno o varios separados por comas.
+- Para que no acabe en spam, el dominio tiene que estar autenticado en Brevo (código de verificación, DKIM, SPF en TXT y DMARC en Route 53).
+
+Cada envío de `/api/contacto` guarda el lead en el CRM y manda el aviso. Si fallan las dos cosas, el visitante ve un error para que lo intente de nuevo.
 
 ---
 

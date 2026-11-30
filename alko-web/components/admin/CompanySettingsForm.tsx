@@ -226,7 +226,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   type="email"
                   value={settings.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  placeholder="info@alkoreformas.com"
+                  placeholder="presupuesto@alkoreformas.com, proyecto@alkoreformas.com"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
                 <span className="text-[10px] text-slate-400 mt-1 block">
@@ -375,7 +375,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   <input
                     type="text"
-                    placeholder="smtp.hostinger.com o smtp.gmail.com"
+                    placeholder="smtp-relay.brevo.com"
                     value={settings.smtp?.host || ""}
                     onChange={(e) => handleChangeSmtp("host", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -388,7 +388,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   <input
                     type="text"
-                    placeholder="465 (SSL) o 587 (TLS)"
+                    placeholder="587"
                     value={settings.smtp?.port || ""}
                     onChange={(e) => handleChangeSmtp("port", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -399,11 +399,11 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Usuario / Correo Emisor *
+                    Usuario SMTP (login de Brevo) *
                   </label>
                   <input
                     type="text"
-                    placeholder="notificaciones@alkoreformas.com"
+                    placeholder="xxxxxx@smtp-brevo.com"
                     value={settings.smtp?.user || ""}
                     onChange={(e) => handleChangeSmtp("user", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -412,7 +412,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Contraseña del Correo *
+                    Clave SMTP de Brevo *
                   </label>
                   <input
                     type="password"
@@ -431,7 +431,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   <input
                     type="text"
-                    placeholder='"ALKO Reformas" <notificaciones@alko.es>'
+                    placeholder='"Alko Reformas" <presupuesto@alkoreformas.com>'
                     value={settings.smtp?.from || ""}
                     onChange={(e) => handleChangeSmtp("from", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -444,7 +444,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   <input
                     type="email"
-                    placeholder="info@alkoreformas.com"
+                    placeholder="presupuesto@alkoreformas.com, proyecto@alkoreformas.com"
                     value={settings.smtp?.to || ""}
                     onChange={(e) => handleChangeSmtp("to", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
