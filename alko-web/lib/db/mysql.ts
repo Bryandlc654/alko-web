@@ -1459,20 +1459,74 @@ export async function reorderDbTeamMembers(ids: string[]): Promise<MiembroEquipo
 /* -------------------------------------------------------------------------- */
 
 /**
- * Obtiene todos los leads y solicitudes de presupuesto recibidos.
+ * Los leads viven en su propia tabla (una fila por solicitud): antes eran una sola fila JSON
+ * (`crm_leads`) que se reescribía entera en cada envío, y dos envíos a la vez podían pisarse.
+ * La tabla se crea sola; la primera vez se copian los leads de la fila antigua.
+ */
+const LEADS_TABLE_SQL = `CREATE TABLE IF NOT EXISTS alko_leads (
+  id VARCHAR(64) NOT NULL PRIMARY KEY,
+  data LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(data)),
+  creado_en DATETIME NOT NULL,
+  actualizado_en TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_creado (creado_en)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`;
+
+let leadsTableReady: Promise<void> | null = null;
+
+/** Crea la tabla si falta y migra una sola vez la fila JSON antigua `crm_leads`. */
+function ensureLeadsTable(): Promise<void> {
+  if (!leadsTableReady) {
+    leadsTableReady = (async () => {
+      const db = getDbPool();
+      await db.execute(LEADS_TABLE_SQL);
+      const [rows] = await db.execute<any[]>("SELECT data FROM alko_site_content WHERE id = 'crm_leads' LIMIT 1");
+      if (!rows || rows.length === 0) return;
+      const legacy = typeof rows[0].data === "string" ? JSON.parse(rows[0].data) : rows[0].data;
+      const conn = await db.getConnection();
+      try {
+        await conn.beginTransaction();
+        for (const lead of Array.isArray(legacy) ? (legacy as Lead[]) : []) {
+          if (!lead?.id) continue;
+          await conn.execute("INSERT IGNORE INTO alko_leads (id, data, creado_en) VALUES (?, ?, ?)", [
+            lead.id,
+            JSON.stringify(lead),
+            toSqlDate(lead.creadoEn),
+          ]);
+        }
+        // La fila antigua se conserva con otro id, por si hiciera falta revisarla.
+        await conn.execute(
+          "UPDATE alko_site_content SET id = 'crm_leads_migrado' WHERE id = 'crm_leads'"
+        );
+        await conn.commit();
+      } catch (err) {
+        await conn.rollback();
+        throw err;
+      } finally {
+        conn.release();
+      }
+    })().catch((err) => {
+      leadsTableReady = null; // se reintenta en la siguiente llamada
+      throw err;
+    });
+  }
+  return leadsTableReady;
+}
+
+function toSqlDate(iso?: string): string {
+  const d = iso ? new Date(iso) : new Date();
+  return (Number.isNaN(d.getTime()) ? new Date() : d).toISOString().slice(0, 19).replace("T", " ");
+}
+
+/**
+ * Obtiene todos los leads y solicitudes de presupuesto recibidos (los más recientes primero).
  */
 export async function getDbLeads(): Promise<Lead[]> {
   try {
-    const db = getDbPool();
-    const [rows] = await db.execute<any[]>(
-      "SELECT data FROM alko_site_content WHERE id = 'crm_leads' LIMIT 1"
+    await ensureLeadsTable();
+    const [rows] = await getDbPool().execute<any[]>(
+      "SELECT data FROM alko_leads ORDER BY creado_en DESC, id DESC"
     );
-    if (rows && rows.length > 0) {
-      const data = typeof rows[0].data === "string" ? JSON.parse(rows[0].data) : rows[0].data;
-      if (Array.isArray(data)) {
-        return data;
-      }
-    }
+    return rows.map((r) => (typeof r.data === "string" ? JSON.parse(r.data) : r.data) as Lead);
   } catch (err: any) {
     console.warn("Aviso: Error obteniendo leads de MySQL:", err.message);
   }
@@ -1482,12 +1536,11 @@ export async function getDbLeads(): Promise<Lead[]> {
 }
 
 /**
- * Guarda un nuevo lead recibido desde cualquier formulario web.
+ * Guarda un nuevo lead. Si la base de datos no responde, queda en el respaldo local.
  */
 export async function saveDbLead(
   lead: Omit<Lead, "id" | "creadoEn"> & { id?: string; creadoEn?: string }
 ): Promise<Lead> {
-  const current = await getDbLeads();
   const newLead: Lead = {
     ...lead,
     id: lead.id || `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
@@ -1495,19 +1548,17 @@ export async function saveDbLead(
     estado: lead.estado || "nuevo",
   };
 
-  const updatedList = [newLead, ...current];
-  saveLocalContent({ customLeads: updatedList });
-
   try {
-    const db = getDbPool();
-    await db.execute(
-      `INSERT INTO alko_site_content (id, data) 
-       VALUES ('crm_leads', ?) 
-       ON DUPLICATE KEY UPDATE data = VALUES(data)`,
-      [JSON.stringify(updatedList)]
-    );
+    await ensureLeadsTable();
+    await getDbPool().execute("INSERT INTO alko_leads (id, data, creado_en) VALUES (?, ?, ?)", [
+      newLead.id,
+      JSON.stringify(newLead),
+      toSqlDate(newLead.creadoEn),
+    ]);
   } catch (err: any) {
-    console.warn("Aviso: Fallo al guardar lead en MySQL:", err.message);
+    console.warn("Aviso: Fallo al guardar lead en MySQL, se guarda en el respaldo local:", err.message);
+    const local = getLocalContent();
+    saveLocalContent({ customLeads: [newLead, ...(local.customLeads || [])] });
   }
 
   return newLead;
@@ -1517,22 +1568,28 @@ export async function saveDbLead(
  * Actualiza los datos o estado de un lead (notas, estado, etc.).
  */
 export async function updateDbLead(id: string, updates: Partial<Lead>): Promise<boolean> {
-  const current = await getDbLeads();
-  const index = current.findIndex((l) => l.id === id);
-  if (index === -1) return false;
-
-  current[index] = { ...current[index], ...updates };
-  saveLocalContent({ customLeads: current });
-
   try {
-    const db = getDbPool();
-    await db.execute(
-      `INSERT INTO alko_site_content (id, data) 
-       VALUES ('crm_leads', ?) 
-       ON DUPLICATE KEY UPDATE data = VALUES(data)`,
-      [JSON.stringify(current)]
-    );
-    return true;
+    await ensureLeadsTable();
+    const conn = await getDbPool().getConnection();
+    try {
+      await conn.beginTransaction();
+      const [rows] = await conn.execute<any[]>("SELECT data FROM alko_leads WHERE id = ? FOR UPDATE", [id]);
+      if (!rows || rows.length === 0) {
+        await conn.rollback();
+        return false;
+      }
+      const current = (typeof rows[0].data === "string" ? JSON.parse(rows[0].data) : rows[0].data) as Lead;
+      // El id y la fecha de creación no se cambian desde el panel.
+      const updated: Lead = { ...current, ...updates, id: current.id, creadoEn: current.creadoEn };
+      await conn.execute("UPDATE alko_leads SET data = ? WHERE id = ?", [JSON.stringify(updated), id]);
+      await conn.commit();
+      return true;
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
   } catch (err: any) {
     console.warn("Aviso: Fallo al actualizar lead en MySQL:", err.message);
     return false;
@@ -1540,22 +1597,12 @@ export async function updateDbLead(id: string, updates: Partial<Lead>): Promise<
 }
 
 /**
- * Elimina un lead por ID.
+ * Elimina un lead.
  */
 export async function deleteDbLead(id: string): Promise<boolean> {
-  const current = await getDbLeads();
-  const updatedList = current.filter((l) => l.id !== id);
-
-  saveLocalContent({ customLeads: updatedList });
-
   try {
-    const db = getDbPool();
-    await db.execute(
-      `INSERT INTO alko_site_content (id, data) 
-       VALUES ('crm_leads', ?) 
-       ON DUPLICATE KEY UPDATE data = VALUES(data)`,
-      [JSON.stringify(updatedList)]
-    );
+    await ensureLeadsTable();
+    await getDbPool().execute("DELETE FROM alko_leads WHERE id = ?", [id]);
     return true;
   } catch (err: any) {
     console.warn("Aviso: Fallo al eliminar lead en MySQL:", err.message);
