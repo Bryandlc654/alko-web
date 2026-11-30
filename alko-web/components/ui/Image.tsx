@@ -5,8 +5,6 @@ import NextImage, { type ImageProps } from "next/image";
 
 /** Las fotos subidas desde el panel se sirven desde CloudFront (bucket S3 de imágenes). */
 const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\/+$/, "");
-/** Transición (30/11/2026): fotos antiguas aún enlazadas a la rama «media» de GitHub. */
-const LEGACY_UPLOADS = "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/";
 
 /**
  * next/image con dos añadidos:
@@ -24,9 +22,7 @@ export default function Image({
   ...props
 }: ImageProps & { skeleton?: boolean }) {
   const [loaded, setLoaded] = useState(false);
-  const isUpload =
-    typeof src === "string" &&
-    ((Boolean(MEDIA_URL) && src.startsWith(`${MEDIA_URL}/`)) || src.startsWith(LEGACY_UPLOADS));
+  const isUpload = typeof src === "string" && Boolean(MEDIA_URL) && src.startsWith(`${MEDIA_URL}/`);
   const pending = skeleton && !loaded;
   return (
     <NextImage
