@@ -5,6 +5,7 @@ import { FOOTER_NAV, FOOTER_NAV_SECONDARY, GUIDES_HREF, METHOD_HREF, ROUTES, SIT
 import type { SiteSettings } from "@/lib/types";
 import { HOME_PATHS, localizedPath, type Locale } from "@/lib/i18n";
 import { LAYOUT_COPY } from "@/lib/i18n/layout";
+import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 
 const heading = "text-[10px] uppercase tracking-[0.22em] text-white/50";
 const linkCls = "transition-colors hover:text-piedra";
@@ -122,6 +123,10 @@ export default function Footer({ settings, locale = "es" }: { settings: SiteSett
             <Link href={localizedPath(ROUTES.privacy, locale)} className="transition-colors hover:text-white">
               {t.privacy}
             </Link>
+            <CookieSettingsLink
+              label={locale === "en" ? "Cookie settings" : "Configurar cookies"}
+              className="uppercase tracking-[0.22em] transition-colors hover:text-white"
+            />
             <span>{t.place}</span>
           </span>
         </div>

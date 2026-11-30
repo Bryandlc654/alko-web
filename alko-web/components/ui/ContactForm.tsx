@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/site";
@@ -114,6 +115,7 @@ export default function ContactForm({
           ubicacion: value("ubicacion"),
         });
         setStatus("sent");
+        trackLead("formulario-proyecto");
         onSent?.();
         form.reset();
         return;

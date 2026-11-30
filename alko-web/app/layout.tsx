@@ -7,6 +7,8 @@ import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ChatWidget from "@/components/chat/ChatWidget";
 import ContactModalProvider from "@/components/contact/ContactModalProvider";
 import SiteScripts from "@/components/SiteScripts";
+import CookieBanner from "@/components/consent/CookieBanner";
+import { analyticsConfigured, consentBootstrapScript } from "@/lib/analytics";
 import RouteLoader from "@/components/RouteLoader";
 import SiteShell from "@/components/layout/SiteShell";
 import { getSectors, getSettings } from "@/lib/data";
@@ -77,6 +79,12 @@ export default async function RootLayout({
   return (
     // lang lo ajusta /en (script) y SiteShell al navegar: es la única diferencia esperada.
     <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+      {analyticsConfigured && (
+        <head>
+          {/* Consentimiento denegado por defecto: Google solo se carga si el visitante acepta. */}
+          <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript() }} />
+        </head>
+      )}
       <body
         className={`${manrope.variable} ${dmSans.variable} bg-stone-950 text-white font-sans antialiased overflow-x-hidden selection:bg-piedra selection:text-ink`}
       >
@@ -107,6 +115,7 @@ export default async function RootLayout({
                 )}
                 <RouteLoader />
                 <SiteScripts />
+                <CookieBanner />
               </>
             }
           >

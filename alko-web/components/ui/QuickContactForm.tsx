@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { CONTACT_LIMITS, contactKind } from "@/lib/contact/config";
 import Link from "next/link";
@@ -87,6 +88,7 @@ export default function QuickContactForm({
       if (res.ok && (json as { ok?: unknown } | null)?.ok === true) {
         setSent({ nombre: value("nombre"), via: value("email") || value("telefono") });
         setStatus("sent");
+        trackLead("formulario-rapido");
         onSent?.();
         form.reset();
         return;
