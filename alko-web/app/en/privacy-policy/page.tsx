@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import EditorialHeader from "@/components/editorial/EditorialHeader";
 import HtmlLang from "@/components/i18n/HtmlLang";
-import { getSettings } from "@/lib/wordpress";
+import { getSettings } from "@/lib/data";
 import { LEGAL, ROUTES, SITE, ogImage } from "@/lib/site";
 import { languageAlternates, localizedPath } from "@/lib/i18n";
 

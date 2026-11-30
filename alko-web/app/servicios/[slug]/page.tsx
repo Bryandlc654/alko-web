@@ -1,5 +1,5 @@
 import ServiceDetailPage, { serviceMetadata } from "@/components/services/ServiceDetailPage";
-import { getSectors } from "@/lib/wordpress";
+import { getSectors } from "@/lib/data";
 
 export const revalidate = 60;
 

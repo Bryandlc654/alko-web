@@ -17,7 +17,7 @@ import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/l
 import { PROJECT_PAGE_COPY } from "@/lib/i18n/project-page";
 import { localizeProjectDetail } from "@/lib/i18n/projects-content";
 import { localizeSector } from "@/lib/i18n/services-content";
-import { getProjectBySlug, getProjects, getSectorBySlug, getSettings } from "@/lib/wordpress";
+import { getProjectBySlug, getProjects, getSectorBySlug, getSettings } from "@/lib/data";
 import { splitLead } from "@/lib/utils";
 
 // Columnas de la ficha en escritorio según el número de datos (clases literales para Tailwind).

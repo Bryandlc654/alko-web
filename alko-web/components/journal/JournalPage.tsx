@@ -13,7 +13,7 @@ import { JOURNAL_COPY, localizeArticle, localizeGuide } from "@/lib/i18n/journal
 import { pageJsonLd } from "@/lib/seo";
 import { OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
-import { getArticles, getGuides, getSettings } from "@/lib/wordpress";
+import { getArticles, getGuides, getSettings } from "@/lib/data";
 
 /** Metadatos del Journal en cada idioma, con canonical propio y alternativas hreflang. */
 export function journalMetadata(locale: Locale): Metadata {

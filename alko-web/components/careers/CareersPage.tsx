@@ -13,7 +13,7 @@ import { CAREERS_COPY, localizePosition } from "@/lib/i18n/careers";
 import { metaDescription, pageJsonLd } from "@/lib/seo";
 import { OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
 import type { PosicionEmpleo } from "@/lib/types";
-import { getSettings } from "@/lib/wordpress";
+import { getSettings } from "@/lib/data";
 
 /** Imágenes por defecto: trabajadores de ALKO en obra y el equipo reunido sobre los planos. */
 const HEADER_IMAGE = "/metodo-ejecutar.jpg";

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import LogoutButton from "@/components/admin/LogoutButton";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import { getProjects, getSectors, getArticles, getGuides, getHomeContent } from "@/lib/wordpress";
+import { getProjects, getSectors, getArticles, getGuides, getHomeContent } from "@/lib/data";
 import { getDbJobApplications, getDbVacancies, getDbTeamMembers, getDbLeads } from "@/lib/db/mysql";
 
 export const dynamic = "force-dynamic";

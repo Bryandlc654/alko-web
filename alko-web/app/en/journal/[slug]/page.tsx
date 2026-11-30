@@ -1,6 +1,6 @@
 import ArticleDetailPage, { articleMetadata } from "@/components/journal/ArticleDetailPage";
 import { ARTICLES_EN } from "@/lib/i18n/journal-content";
-import { getArticles } from "@/lib/wordpress";
+import { getArticles } from "@/lib/data";
 
 export const revalidate = 60;
 
