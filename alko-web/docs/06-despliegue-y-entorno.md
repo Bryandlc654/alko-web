@@ -18,7 +18,8 @@ Crea un archivo `.env.local` en la raíz de `alko-web` a partir de [`.env.exampl
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Sí | MySQL del panel (contenido, leads, usuarios, candidaturas) |
 | `ADMIN_JWT_SECRET` | Sí | Firma de la sesión del panel (mínimo 32 caracteres) |
 | `ADMIN_INITIAL_PASSWORD` | Primer arranque | Contraseña inicial del usuario admin (mínimo 12 caracteres) |
-| `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_MEDIA_BRANCH` | Para subir imágenes | Las imágenes del panel se guardan en la rama `media` del repositorio |
+| `NEXT_PUBLIC_MEDIA_URL` | Sí (también al compilar) | URL de CloudFront de las imágenes (`https://d214xdfp5j5ja7.cloudfront.net`) |
+| `MEDIA_S3_BUCKET`, `MEDIA_S3_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Para subir imágenes | Bucket S3 y clave del usuario IAM del stack `alkoreformas-media` ([`infra/media-alkoreformas.yaml`](../infra/media-alkoreformas.yaml)), que solo puede escribir en `uploads/` |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Para el asistente | Chat de la web |
 
 La web ya no usa WordPress: no hacen falta `WP_API_URL` ni los ids de Fluent Forms.

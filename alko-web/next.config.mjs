@@ -4,8 +4,15 @@ import { legacyRedirects } from "./legacy-redirects.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Imágenes subidas desde el panel (se guardan en GitHub).
-const remotePatterns = [{ protocol: "https", hostname: "raw.githubusercontent.com" }];
+// Imágenes subidas desde el panel: S3 servido por CloudFront (NEXT_PUBLIC_MEDIA_URL, fijado al compilar).
+const remotePatterns = [];
+const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;
+if (mediaUrl) {
+  const { protocol, hostname } = new URL(mediaUrl);
+  remotePatterns.push({ protocol: protocol.replace(":", ""), hostname, pathname: "/uploads/**" });
+}
+// Transición (30/11/2026): imágenes antiguas en la rama «media» de GitHub, hasta que no quede ninguna URL.
+remotePatterns.push({ protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/Bryandlc654/alko-web/media/**" });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
