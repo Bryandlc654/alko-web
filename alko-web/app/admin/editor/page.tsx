@@ -9,7 +9,7 @@ import {
   getSettings,
   getHomeContent,
   getShowcaseProject,
-} from "@/lib/wordpress";
+} from "@/lib/data";
 import {
   getDbProjectsPageContent,
   getDbNosotrosPageContent,

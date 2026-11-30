@@ -1,29 +1,24 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { legacyRedirects } from "./legacy-redirects.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Permite que next/image optimice también las imágenes servidas por el WordPress headless.
-const wpUrl = (process.env.WP_API_URL || "").replace(/\/+$/, "");
+// Imágenes subidas desde el panel: S3 servido por CloudFront (NEXT_PUBLIC_MEDIA_URL, fijado al compilar).
 const remotePatterns = [];
-// Imágenes subidas desde el panel (se guardan en GitHub).
-remotePatterns.push({ protocol: "https", hostname: "raw.githubusercontent.com" });
-
-if (wpUrl) {
-  try {
-    const { protocol, hostname } = new URL(wpUrl);
-    remotePatterns.push({ protocol: protocol.replace(":", ""), hostname });
-    if (!hostname.startsWith("www.")) {
-      remotePatterns.push({ protocol: protocol.replace(":", ""), hostname: `www.${hostname}` });
-    }
-  } catch {
-    // WP_API_URL mal formada: se ignora y solo se optimizan las imágenes locales.
-  }
+const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;
+if (mediaUrl) {
+  const { protocol, hostname } = new URL(mediaUrl);
+  remotePatterns.push({ protocol: protocol.replace(":", ""), hostname, pathname: "/uploads/**" });
 }
+// Transición (30/11/2026): imágenes antiguas en la rama «media» de GitHub, hasta que no quede ninguna URL.
+remotePatterns.push({ protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/Bryandlc654/alko-web/media/**" });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Carpeta autocontenida (.next/standalone) para desplegar en el servidor con solo Node.
+  output: "standalone",
   outputFileTracingRoot: __dirname,
   serverExternalPackages: ["mysql2", "bcryptjs"],
   poweredByHeader: false,
@@ -59,6 +54,8 @@ const nextConfig = {
       { source: "/conocimiento/aerotermia-y-suelo-radiante-en-rehabilitacion", destination: "/journal/suelo-radiante-con-aerotermia", permanent: true },
       { source: "/conocimiento/carpinterias-de-aluminio-de-hoja-oculta", destination: "/journal", permanent: true },
       { source: "/conocimiento/:slug", destination: "/journal/:slug", permanent: true },
+      // URL de la web WordPress anterior.
+      ...legacyRedirects,
     ];
   },
   async headers() {

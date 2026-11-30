@@ -2,6 +2,16 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifyToken } from "@/lib/auth/session";
 import { hasPermission, type Permission } from "@/lib/auth/rbac";
+import { SITE } from "@/lib/site";
+
+/**
+ * URL absoluta para redirigir. Detrás de un proxy (Apache → Next en 127.0.0.1:3000) la URL de la
+ * petición trae el origen interno (http://localhost:3000), así que en producción se usa el dominio canónico.
+ */
+function absolute(path: string, req: NextRequest): URL {
+  const base = process.env.NODE_ENV === "production" ? SITE.url : req.nextUrl.origin;
+  return new URL(path, base);
+}
 
 const PATH_PERMISSION_MAP: Record<string, Permission> = {
   "/admin/editor": "editor",
@@ -27,14 +37,14 @@ export async function middleware(req: NextRequest) {
     // Si está intentando ir a /admin/login
     if (pathname === "/admin/login") {
       if (user) {
-        return NextResponse.redirect(new URL("/admin", req.url));
+        return NextResponse.redirect(absolute("/admin", req));
       }
       return NextResponse.next();
     }
 
     // Para cualquier otra ruta /admin, exigir sesión válida
     if (!user) {
-      const loginUrl = new URL("/admin/login", req.url);
+      const loginUrl = absolute("/admin/login", req);
       loginUrl.searchParams.set("from", pathname);
       return NextResponse.redirect(loginUrl);
     }
@@ -44,7 +54,7 @@ export async function middleware(req: NextRequest) {
       if (pathname === prefix || pathname.startsWith(prefix + "/")) {
         if (!hasPermission(user, requiredPermission)) {
           // Si no tiene permiso, redirigir al dashboard con alerta
-          const url = new URL("/admin", req.url);
+          const url = absolute("/admin", req);
           url.searchParams.set("error", "unauthorized");
           url.searchParams.set("modulo", requiredPermission);
           return NextResponse.redirect(url);

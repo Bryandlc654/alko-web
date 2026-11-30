@@ -72,7 +72,7 @@ Ya está en la web:
 
 Pendiente técnico (por orden):
 
-1. **Imágenes del panel**: se sirven sin optimizar desde `raw.githubusercontent.com` (WebP de 1920 px).
+1. **Imágenes del panel**: se sirven sin optimizar desde CloudFront (bucket S3, WebP de 1920 px, caché de un año).
    Es lo que más pesa en el LCP en móvil. Decisión: moverlas a un almacenamiento con CDN
    (Cloudflare R2 / S3 + CloudFront) y servirlas por el optimizador de Next con `sizes` correctos.
 2. Medir Core Web Vitals reales en Search Console (informe «Experiencia») una vez haya datos.

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSession } from "@/lib/auth/server-session";
-import { getProjectBySlug, getSectors } from "@/lib/wordpress";
+import { getProjectBySlug, getSectors } from "@/lib/data";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import LogoutButton from "@/components/admin/LogoutButton";
 import ProjectEditForm from "@/components/admin/ProjectEditForm";

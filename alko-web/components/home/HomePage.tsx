@@ -18,7 +18,7 @@ import { HOME_COPY } from "@/lib/i18n/home";
 import { SERVICES_EN } from "@/lib/i18n/services";
 import { OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
 import type { Sector, SiteSettings } from "@/lib/types";
-import { getHomeData } from "@/lib/wordpress";
+import { getHomeData } from "@/lib/data";
 
 /** URL absoluta de la portada de cada idioma (sin barra final en la raíz, como el canonical). */
 const homeUrl = (locale: Locale) => (locale === "es" ? SITE.url : `${SITE.url}${HOME_PATHS[locale]}`);

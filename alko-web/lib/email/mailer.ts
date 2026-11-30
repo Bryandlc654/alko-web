@@ -1,24 +1,42 @@
 import nodemailer from "nodemailer";
 import { getDbSettingsFull } from "@/lib/db/mysql";
+import { SITE } from "@/lib/site";
 import type { Lead, SmtpConfig } from "@/lib/types";
+
+/** SMTP de Amazon SES en París (dominio alkoreformas.com verificado con DKIM; ver infra/ses-alkoreformas.yaml). */
+export const SES_SMTP_HOST = "email-smtp.eu-west-3.amazonaws.com";
+export const SES_SMTP_PORT = 587;
+
+/** Escapa lo que escribe el visitante antes de meterlo en el HTML del correo. */
+function esc(value: string | undefined | null): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 /**
  * Crea un transporte de Nodemailer basado en la configuración provista o guardada en la base de datos.
  */
 function createTransport(config: SmtpConfig) {
-  const isSecure = config.secure ?? (Number(config.port) === 465);
+  const port = Number(config.port) || SES_SMTP_PORT;
+  // 465 = TLS directo; 587 (SES) = STARTTLS, que se exige con requireTLS.
+  const isSecure = port === 465 ? true : (config.secure ?? false);
 
   return nodemailer.createTransport({
-    host: config.host || "smtp.hostinger.com",
-    port: Number(config.port) || 465,
+    host: config.host || SES_SMTP_HOST,
+    port,
     secure: isSecure,
+    requireTLS: !isSecure,
     auth: {
       user: config.user || "",
       pass: config.password || "",
     },
-    tls: {
-      rejectUnauthorized: false, // Permite compatibilidad con certificados autofirmados o de hosting
-    },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
 }
 
@@ -54,10 +72,17 @@ export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
     }
 
     const transport = createTransport(smtp);
+    // Admite varios destinatarios separados por comas (p. ej. presupuesto@ y proyecto@).
     const toAddress = smtp.to || settings.email || "info@alkoreformas.com";
-    const fromAddress = smtp.from || `"ALKO Web" <${smtp.user}>`;
+    // El usuario SMTP (AKIA…) no es un remitente: hace falta un «from» del dominio verificado en SES.
+    // Si no se ha puesto, el correo general de la web.
+    const fromAddress = smtp.from || `"ALKO Web" <${settings.email || "info@alkoreformas.com"}>`;
 
-    const subject = `🚨 Nuevo Lead Web [${lead.tipoFormulario.toUpperCase()}]: ${lead.nombre} - ${lead.tipo || "Reforma"}`;
+    // Texto plano (no HTML): sin escapar, pero sin saltos de línea.
+    const subject = `Nuevo lead web [${lead.tipoFormulario.toUpperCase()}]: ${lead.nombre} - ${lead.tipo || "Reforma"}`.replace(
+      /[\r\n]+/g,
+      " ",
+    );
 
     const fechaFormateada = new Date(lead.creadoEn).toLocaleDateString("es-ES", {
       day: "2-digit",
@@ -85,56 +110,56 @@ export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px;">
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600; width: 140px;">Nombre:</td>
-                <td style="padding: 10px 0; color: #0f172a; font-weight: 700;">${lead.nombre}</td>
+                <td style="padding: 10px 0; color: #0f172a; font-weight: 700;">${esc(lead.nombre)}</td>
               </tr>
               ${lead.telefono ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Teléfono:</td>
-                <td style="padding: 10px 0;"><a href="tel:${lead.telefono.replace(/[^+\d]/g, "")}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${lead.telefono}</a></td>
+                <td style="padding: 10px 0;"><a href="tel:${esc(lead.telefono.replace(/[^+\d]/g, ""))}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${esc(lead.telefono)}</a></td>
               </tr>` : ""}
               ${lead.email ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Email:</td>
-                <td style="padding: 10px 0;"><a href="mailto:${lead.email}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${lead.email}</a></td>
+                <td style="padding: 10px 0;"><a href="mailto:${encodeURIComponent(lead.email)}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${esc(lead.email)}</a></td>
               </tr>` : ""}
               ${lead.contacto && !lead.email && !lead.telefono ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Contacto:</td>
-                <td style="padding: 10px 0; color: #0f172a; font-weight: 600;">${lead.contacto}</td>
+                <td style="padding: 10px 0; color: #0f172a; font-weight: 600;">${esc(lead.contacto)}</td>
               </tr>` : ""}
               ${lead.tipo ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Tipo de Proyecto:</td>
-                <td style="padding: 10px 0; color: #0f172a; font-weight: 600;">${lead.tipo}</td>
+                <td style="padding: 10px 0; color: #0f172a; font-weight: 600;">${esc(lead.tipo)}</td>
               </tr>` : ""}
               ${lead.superficie ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Superficie:</td>
-                <td style="padding: 10px 0; color: #0f172a;">${lead.superficie}</td>
+                <td style="padding: 10px 0; color: #0f172a;">${esc(lead.superficie)}</td>
               </tr>` : ""}
               ${lead.ubicacion ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Ubicación:</td>
-                <td style="padding: 10px 0; color: #0f172a;">${lead.ubicacion}</td>
+                <td style="padding: 10px 0; color: #0f172a;">${esc(lead.ubicacion)}</td>
               </tr>` : ""}
               ${lead.presupuesto ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Presupuesto Est.:</td>
-                <td style="padding: 10px 0; color: #0f172a; font-weight: 600; color: #059669;">${lead.presupuesto}</td>
+                <td style="padding: 10px 0; color: #0f172a; font-weight: 600; color: #059669;">${esc(lead.presupuesto)}</td>
               </tr>` : ""}
               ${lead.situacion ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Situación:</td>
-                <td style="padding: 10px 0; color: #0f172a;">${lead.situacion}</td>
+                <td style="padding: 10px 0; color: #0f172a;">${esc(lead.situacion)}</td>
               </tr>` : ""}
               ${lead.fecha ? `
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Plazo previsto:</td>
-                <td style="padding: 10px 0; color: #0f172a;">${lead.fecha}</td>
+                <td style="padding: 10px 0; color: #0f172a;">${esc(lead.fecha)}</td>
               </tr>` : ""}
               <tr style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Origen:</td>
-                <td style="padding: 10px 0; color: #64748b;">${lead.origen || "Formulario Web"}</td>
+                <td style="padding: 10px 0; color: #64748b;">${esc(lead.origen || "Formulario Web")}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Fecha de Envío:</td>
@@ -145,11 +170,11 @@ export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
             ${lead.mensaje ? `
             <div style="background-color: #f8fafc; border-left: 4px solid #3b82f6; padding: 16px; border-radius: 4px; margin: 20px 0;">
               <span style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 4px;">Mensaje o Comentarios:</span>
-              <p style="margin: 0; color: #334155; font-size: 13px; line-height: 1.5; white-space: pre-line;">${lead.mensaje}</p>
+              <p style="margin: 0; color: #334155; font-size: 13px; line-height: 1.5; white-space: pre-line;">${esc(lead.mensaje)}</p>
             </div>` : ""}
 
             <div style="margin-top: 32px; text-align: center;">
-              <a href="https://alko.es/admin/leads" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; box-shadow: 0 2px 6px rgba(37,99,235,0.3);">
+              <a href="${SITE.url}/admin/leads" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 10px; box-shadow: 0 2px 6px rgba(37,99,235,0.3);">
                 Ver y Gestionar en el CRM &rarr;
               </a>
             </div>
@@ -170,6 +195,8 @@ export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
       to: toAddress,
       subject,
       html: htmlBody,
+      // Responder al correo contesta directamente al cliente.
+      ...(lead.email ? { replyTo: { name: lead.nombre, address: lead.email } } : {}),
     });
 
     console.log(`[SMTP] Notificación enviada con éxito a ${toAddress}`);

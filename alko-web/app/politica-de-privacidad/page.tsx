@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import EditorialHeader from "@/components/editorial/EditorialHeader";
-import { getSettings } from "@/lib/wordpress";
+import { getSettings } from "@/lib/data";
 import { LEGAL, ROUTES, SITE } from "@/lib/site";
 import { languageAlternates } from "@/lib/i18n";
 

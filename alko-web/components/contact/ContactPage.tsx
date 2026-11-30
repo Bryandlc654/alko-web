@@ -9,7 +9,7 @@ import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/l
 import { CONTACT_PAGE_COPY } from "@/lib/i18n/contact-page";
 import { pageJsonLd } from "@/lib/seo";
 import { OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
-import { getSettings } from "@/lib/wordpress";
+import { getSettings } from "@/lib/data";
 
 const OFFICE_IMAGE = "/oficinas.jpg";
 

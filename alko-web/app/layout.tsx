@@ -9,21 +9,21 @@ import ContactModalProvider from "@/components/contact/ContactModalProvider";
 import SiteScripts from "@/components/SiteScripts";
 import RouteLoader from "@/components/RouteLoader";
 import SiteShell from "@/components/layout/SiteShell";
-import { getSectors, getSettings } from "@/lib/wordpress";
+import { getSectors, getSettings } from "@/lib/data";
 import { OG_IMAGE, SITE } from "@/lib/site";
 import { DIVISION_OPTIONS } from "@/lib/divisions";
 
 // Dirección V3: Manrope (titulares, peso Light) + DM Sans (cuerpo).
+// Fuentes variables (un solo archivo con todos los pesos). Con pesos sueltos, Google Fonts a veces
+// devuelve URLs /l/font?kit=… sin extensión y next/font rompe la build.
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   style: ["normal"],
   variable: "--font-dm-sans",
   display: "swap",

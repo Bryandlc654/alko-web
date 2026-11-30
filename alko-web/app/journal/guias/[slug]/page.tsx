@@ -1,5 +1,5 @@
 import GuideDetailPage, { guideMetadata } from "@/components/journal/GuideDetailPage";
-import { getGuides } from "@/lib/wordpress";
+import { getGuides } from "@/lib/data";
 
 export const revalidate = 60;
 

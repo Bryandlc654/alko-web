@@ -9,7 +9,7 @@ import { ROUTES, SITE, ogImage, siteKeywords } from "@/lib/site";
 import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/lib/i18n";
 import { SERVICE_PAGE_COPY } from "@/lib/i18n/service-page";
 import { localizeSector } from "@/lib/i18n/services-content";
-import { getSectors, getSettings } from "@/lib/wordpress";
+import { getSectors, getSettings } from "@/lib/data";
 import { getDbServiciosPageContent } from "@/lib/db/mysql";
 
 /** Metadatos del listado de servicios en cada idioma, con canonical propio y alternativas hreflang. */

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSession } from "@/lib/auth/server-session";
-import { getProjects } from "@/lib/wordpress";
+import { getProjects } from "@/lib/data";
 import { getFeaturedProjectIds, getShowcaseProjectId } from "@/lib/db/mysql";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import LogoutButton from "@/components/admin/LogoutButton";

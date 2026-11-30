@@ -23,7 +23,7 @@ import {
   getProjects,
   getSectorBySlug,
   getSettings,
-} from "@/lib/wordpress";
+} from "@/lib/data";
 
 const capitalize = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 

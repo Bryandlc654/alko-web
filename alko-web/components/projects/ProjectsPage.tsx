@@ -12,7 +12,7 @@ import { organizationNode } from "@/lib/seo";
 import { OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
 import type { Project } from "@/lib/types";
 import { splitLead } from "@/lib/utils";
-import { getProjects, getSettings } from "@/lib/wordpress";
+import { getProjects, getSettings } from "@/lib/data";
 
 /** Metadatos del listado en cada idioma, con canonical propio y alternativas hreflang. */
 export function projectsMetadata(locale: Locale): Metadata {
