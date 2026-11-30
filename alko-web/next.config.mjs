@@ -1,25 +1,11 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { legacyRedirects } from "./legacy-redirects.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Permite que next/image optimice también las imágenes servidas por el WordPress headless.
-const wpUrl = (process.env.WP_API_URL || "").replace(/\/+$/, "");
-const remotePatterns = [];
 // Imágenes subidas desde el panel (se guardan en GitHub).
-remotePatterns.push({ protocol: "https", hostname: "raw.githubusercontent.com" });
-
-if (wpUrl) {
-  try {
-    const { protocol, hostname } = new URL(wpUrl);
-    remotePatterns.push({ protocol: protocol.replace(":", ""), hostname });
-    if (!hostname.startsWith("www.")) {
-      remotePatterns.push({ protocol: protocol.replace(":", ""), hostname: `www.${hostname}` });
-    }
-  } catch {
-    // WP_API_URL mal formada: se ignora y solo se optimizan las imágenes locales.
-  }
-}
+const remotePatterns = [{ protocol: "https", hostname: "raw.githubusercontent.com" }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -59,6 +45,8 @@ const nextConfig = {
       { source: "/conocimiento/aerotermia-y-suelo-radiante-en-rehabilitacion", destination: "/journal/suelo-radiante-con-aerotermia", permanent: true },
       { source: "/conocimiento/carpinterias-de-aluminio-de-hoja-oculta", destination: "/journal", permanent: true },
       { source: "/conocimiento/:slug", destination: "/journal/:slug", permanent: true },
+      // URL de la web WordPress anterior.
+      ...legacyRedirects,
     ];
   },
   async headers() {
