@@ -23,15 +23,15 @@ Crea un archivo `.env.local` en la raíz de `alko-web` a partir de [`.env.exampl
 
 La web ya no usa WordPress: no hacen falta `WP_API_URL` ni los ids de Fluent Forms.
 
-### Correo de avisos de presupuesto (Brevo)
+### Correo de avisos de presupuesto (Amazon SES)
 
 No va en variables de entorno: se configura en **/admin/ajustes › SMTP** y se guarda en la base de datos.
 
-- Servidor `smtp-relay.brevo.com`, puerto `587` (STARTTLS).
-- Usuario: el login SMTP de Brevo (`xxxx@smtp-brevo.com`). Clave: una **clave SMTP** de Brevo › SMTP & API › SMTP (no la API key).
-- Remitente: una dirección de un dominio autenticado en Brevo (p. ej. `presupuesto@alkoreformas.com`).
-- Destinatarios: uno o varios separados por comas.
-- Para que no acabe en spam, el dominio tiene que estar autenticado en Brevo (código de verificación, DKIM, SPF en TXT y DMARC en Route 53).
+- Servidor `email-smtp.eu-west-3.amazonaws.com`, puerto `587` (STARTTLS).
+- El dominio `alkoreformas.com` está verificado en SES (París) con Easy DKIM. La infraestructura (identidad, DKIM, SPF en TXT, DMARC y el usuario IAM que solo puede enviar como `@alkoreformas.com`) está en [`infra/ses-alkoreformas.yaml`](../infra/ses-alkoreformas.yaml), stack de CloudFormation `alkoreformas-email`.
+- Usuario y contraseña SMTP: credenciales SMTP de SES generadas a partir de una clave de acceso de ese usuario IAM. Nunca se suben a git.
+- Remitente: una dirección `@alkoreformas.com` (p. ej. `presupuesto@alkoreformas.com`). Destinatarios: uno o varios separados por comas.
+- La cuenta de SES está en *sandbox*: solo puede enviar a direcciones verificadas. Las de `@alkoreformas.com` lo están (dominio verificado), que es lo que necesitan los avisos internos. Para escribir a clientes habría que pedir el acceso de producción.
 
 Cada envío de `/api/contacto` guarda el lead en el CRM y manda el aviso. Si fallan las dos cosas, el visitante ve un error para que lo intente de nuevo.
 

@@ -54,8 +54,8 @@ Bandeja centralizada de captación comercial:
 ### I. Ajustes y Configuración SMTP (`/admin/ajustes`)
 - Configuración de la identidad del sitio y canales de soporte.
 - **Parámetros SMTP para notificaciones por correo:**
-  - Servidor `smtp-relay.brevo.com`, puerto 587 (Brevo; ver [06](06-despliegue-y-entorno.md)).
-  - Usuario SMTP y clave SMTP de Brevo.
+  - Servidor `email-smtp.eu-west-3.amazonaws.com`, puerto 587 (Amazon SES; ver [06](06-despliegue-y-entorno.md)).
+  - Usuario y contraseña SMTP de SES.
   - Dirección remitente y correos de destino (separados por comas) para alertas de nuevos contactos.
   - Botón de prueba de conexión SMTP en un clic (`/api/admin/ajustes/test-smtp`).
 

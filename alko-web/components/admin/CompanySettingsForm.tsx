@@ -375,7 +375,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   <input
                     type="text"
-                    placeholder="smtp-relay.brevo.com"
+                    placeholder="email-smtp.eu-west-3.amazonaws.com"
                     value={settings.smtp?.host || ""}
                     onChange={(e) => handleChangeSmtp("host", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -399,11 +399,11 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Usuario SMTP (login de Brevo) *
+                    Usuario SMTP (Amazon SES) *
                   </label>
                   <input
                     type="text"
-                    placeholder="xxxxxx@smtp-brevo.com"
+                    placeholder="AKIA…"
                     value={settings.smtp?.user || ""}
                     onChange={(e) => handleChangeSmtp("user", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
@@ -412,7 +412,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Clave SMTP de Brevo *
+                    Contraseña SMTP (Amazon SES) *
                   </label>
                   <input
                     type="password"

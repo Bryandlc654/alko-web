@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
     console.warn("Aviso al guardar lead en base de datos:", dbErr);
   }
 
-  // 6. Aviso por correo (SMTP de Brevo, configurado en /admin/ajustes). Se envía aunque el
+  // 6. Aviso por correo (SMTP de Amazon SES, configurado en /admin/ajustes). Se envía aunque el
   // guardado haya fallado, para no perder la solicitud.
   const emailed = await sendLeadNotificationEmail(
     savedLead ?? { ...lead, id: "sin-guardar", creadoEn: new Date().toISOString() },

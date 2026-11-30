@@ -3,9 +3,9 @@ import { getDbSettingsFull } from "@/lib/db/mysql";
 import { SITE } from "@/lib/site";
 import type { Lead, SmtpConfig } from "@/lib/types";
 
-/** Servidor SMTP de Brevo (Brevo › SMTP & API › SMTP). El usuario es el login SMTP de la cuenta. */
-export const BREVO_SMTP_HOST = "smtp-relay.brevo.com";
-export const BREVO_SMTP_PORT = 587;
+/** SMTP de Amazon SES en París (dominio alkoreformas.com verificado con DKIM; ver infra/ses-alkoreformas.yaml). */
+export const SES_SMTP_HOST = "email-smtp.eu-west-3.amazonaws.com";
+export const SES_SMTP_PORT = 587;
 
 /** Escapa lo que escribe el visitante antes de meterlo en el HTML del correo. */
 function esc(value: string | undefined | null): string {
@@ -21,12 +21,12 @@ function esc(value: string | undefined | null): string {
  * Crea un transporte de Nodemailer basado en la configuración provista o guardada en la base de datos.
  */
 function createTransport(config: SmtpConfig) {
-  const port = Number(config.port) || BREVO_SMTP_PORT;
-  // 465 = TLS directo; 587 (Brevo) = STARTTLS, que se exige con requireTLS.
+  const port = Number(config.port) || SES_SMTP_PORT;
+  // 465 = TLS directo; 587 (SES) = STARTTLS, que se exige con requireTLS.
   const isSecure = port === 465 ? true : (config.secure ?? false);
 
   return nodemailer.createTransport({
-    host: config.host || BREVO_SMTP_HOST,
+    host: config.host || SES_SMTP_HOST,
     port,
     secure: isSecure,
     requireTLS: !isSecure,
@@ -74,8 +74,8 @@ export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
     const transport = createTransport(smtp);
     // Admite varios destinatarios separados por comas (p. ej. presupuesto@ y proyecto@).
     const toAddress = smtp.to || settings.email || "info@alkoreformas.com";
-    // En Brevo el usuario SMTP (xxx@smtp-brevo.com) no es un remitente válido: hace falta
-    // un «from» de un dominio autenticado en Brevo. Si no se ha puesto, el correo general de la web.
+    // El usuario SMTP (AKIA…) no es un remitente: hace falta un «from» del dominio verificado en SES.
+    // Si no se ha puesto, el correo general de la web.
     const fromAddress = smtp.from || `"ALKO Web" <${settings.email || "info@alkoreformas.com"}>`;
 
     // Texto plano (no HTML): sin escapar, pero sin saltos de línea.

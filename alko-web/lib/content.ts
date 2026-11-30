@@ -1382,11 +1382,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linkedin: "",
   facebook: "https://www.facebook.com/alkoreformas/",
   instagram: "https://www.instagram.com/alkoreformas",
-  // Brevo (SMTP relay). El usuario y la clave SMTP salen de Brevo › SMTP & API › SMTP y se
-  // guardan desde /admin/ajustes. Remitente y destinatarios como en la web WordPress anterior.
+  // Amazon SES (eu-west-3). Usuario y contraseña SMTP: credenciales SMTP de SES del usuario IAM del
+  // stack alkoreformas-email (infra/ses-alkoreformas.yaml); se guardan desde /admin/ajustes. Remitente y destinatarios como en la web WordPress anterior.
   smtp: {
     enabled: false,
-    host: "smtp-relay.brevo.com",
+    host: "email-smtp.eu-west-3.amazonaws.com",
     port: 587,
     user: "",
     password: "",
