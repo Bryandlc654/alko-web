@@ -1,10 +1,20 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { MessageSquare, Send, X, RotateCcw, Sparkles, Bot, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { MessageSquare, Send, X, RotateCcw, Sparkles, Bot, Loader2, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { AI_LIMITS, aiMessages } from "@/lib/ai/limits";
-import { localeFromPath, type Locale } from "@/lib/i18n";
+import { trackLead } from "@/lib/analytics";
+import { contactKind } from "@/lib/contact/config";
+import { ROUTES } from "@/lib/site";
+import { localeFromPath, localizedPath, type Locale } from "@/lib/i18n";
+
+/**
+ * Fases de la conversación: «chat» (hasta AI_LIMITS.maxUserTurns preguntas), «contact» (formulario
+ * de datos dentro del chat) y «done» (datos enviados).
+ */
+type Phase = "chat" | "contact" | "done";
 
 interface Message {
   id: string;
@@ -30,16 +40,27 @@ const COPY: Record<Locale, {
   footer: string;
   open: string;
   tooltip: string;
+  leaveDetails: string;
+  formName: string;
+  formContact: string;
+  formPrivacy: string;
+  formPrivacyLink: string;
+  formSend: string;
+  formSending: string;
+  formInvalid: string;
+  formError: string;
+  turnsLeft: (n: number) => string;
+  closedInput: string;
 }> = {
   es: {
     suggestions: [
-      "¿Qué tipo de reformas realizáis?",
-      "¿Cómo es vuestro proceso y plazos?",
-      "¿Qué materiales y marcas utilizáis?",
-      "Quiero pedir presupuesto para mi vivienda",
+      "¿Qué servicios ofrecéis?",
+      "¿Hacéis reformas integrales de viviendas?",
+      "¿Trabajáis con oficinas y locales?",
+      "Quiero pedir presupuesto",
     ],
     welcome:
-      "Bienvenido a ALKO. Soy tu asesor técnico de arquitectura y reformas integrales. ¿Tienes un proyecto en mente o deseas información sobre nuestros servicios en Madrid?",
+      "Hola, soy el asistente de ALKO. Te cuento en pocas palabras qué hacemos y, si quieres, un técnico del equipo te llama para estudiar tu proyecto. ¿Qué necesitas?",
     dialog: "Asistente Virtual ALKO",
     title: "ALKO Asistente",
     subtitle: "Arquitectura & Reformas",
@@ -53,16 +74,27 @@ const COPY: Record<Locale, {
     footer: "ALKO IA · Atención preliminar y orientación técnica",
     open: "Abrir asistente de arquitectura",
     tooltip: "Asistente ALKO",
+    leaveDetails: "Prefiero que me llaméis",
+    formName: "Tu nombre",
+    formContact: "Teléfono o email",
+    formPrivacy: "Acepto la",
+    formPrivacyLink: "política de privacidad",
+    formSend: "Quiero que me contactéis",
+    formSending: "Enviando…",
+    formInvalid: "Escribe tu nombre, un teléfono o email válido y acepta la política de privacidad.",
+    formError: "No hemos podido enviar tus datos. Inténtalo de nuevo o escríbenos por WhatsApp.",
+    turnsLeft: (n) => (n === 1 ? "Te queda 1 pregunta" : `Te quedan ${n} preguntas`),
+    closedInput: "Déjanos tus datos y te contactamos",
   },
   en: {
     suggestions: [
-      "What kind of renovations do you do?",
-      "What is your process and how long does it take?",
-      "Which materials and brands do you use?",
-      "I would like a quote for my home",
+      "What services do you offer?",
+      "Do you do full home renovations?",
+      "Do you work on offices and shops?",
+      "I would like a quote",
     ],
     welcome:
-      "Welcome to ALKO. I am your technical adviser for architecture and full renovations. Do you have a project in mind, or would you like to know more about our services in Madrid?",
+      "Hi, I am ALKO's assistant. I can tell you briefly what we do and, if you like, one of our team will call you to look at your project. What do you need?",
     dialog: "ALKO virtual assistant",
     title: "ALKO Assistant",
     subtitle: "Architecture & Renovations",
@@ -76,6 +108,17 @@ const COPY: Record<Locale, {
     footer: "ALKO AI · Initial guidance and technical advice",
     open: "Open the architecture assistant",
     tooltip: "ALKO Assistant",
+    leaveDetails: "I would rather you called me",
+    formName: "Your name",
+    formContact: "Phone or email",
+    formPrivacy: "I accept the",
+    formPrivacyLink: "privacy policy",
+    formSend: "Please contact me",
+    formSending: "Sending…",
+    formInvalid: "Enter your name, a valid phone number or email and accept the privacy policy.",
+    formError: "We could not send your details. Please try again or write to us on WhatsApp.",
+    turnsLeft: (n) => (n === 1 ? "1 question left" : `${n} questions left`),
+    closedInput: "Leave us your details and we will get in touch",
   },
 };
 
@@ -96,6 +139,18 @@ export default function ChatWidget() {
   }, [locale]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [phase, setPhase] = useState<Phase>("chat");
+  const [nombre, setNombre] = useState("");
+  const [contacto, setContacto] = useState("");
+  const [privacidad, setPrivacidad] = useState(false);
+  const [website, setWebsite] = useState(""); // campo trampa
+  const [formError, setFormError] = useState("");
+  const [sending, setSending] = useState(false);
+  const pathname = usePathname();
+
+  const userTurns = messages.filter((m) => m.role === "user").length;
+  const turnsLeft = Math.max(0, AI_LIMITS.maxUserTurns - userTurns);
+  const inputClosed = phase !== "chat" || turnsLeft === 0;
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -112,7 +167,7 @@ export default function ChatWidget() {
 
   const handleSend = async (textToSend?: string) => {
     const text = (textToSend ?? input).trim();
-    if (!text || isLoading) return;
+    if (!text || isLoading || inputClosed) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -144,6 +199,7 @@ export default function ChatWidget() {
       // el mensaje interno de un error.
       const data: unknown = await res.json().catch(() => null);
       const content = (data as { content?: unknown } | null)?.content;
+      const askContact = (data as { askContact?: unknown } | null)?.askContact === true;
 
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -153,6 +209,7 @@ export default function ChatWidget() {
       };
 
       setMessages((prev) => [...prev, botMessage]);
+      if (askContact || !res.ok) setPhase("contact");
     } catch {
       // Sin conexión o petición cancelada.
       const errorMessage: Message = {
@@ -162,6 +219,7 @@ export default function ChatWidget() {
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
+      setPhase("contact");
     } finally {
       setIsLoading(false);
     }
@@ -169,6 +227,49 @@ export default function ChatWidget() {
 
   const handleReset = () => {
     setMessages([welcomeMessage(locale)]);
+    setPhase("chat");
+    setFormError("");
+    setPrivacidad(false);
+  };
+
+  const handleContact = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sending) return;
+    if (!nombre.trim() || !contactKind(contacto) || !privacidad) {
+      setFormError(t.formInvalid);
+      return;
+    }
+    setFormError("");
+    setSending(true);
+    try {
+      const res = await fetch("/api/chat/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-chat-locale": locale },
+        body: JSON.stringify({
+          nombre,
+          contacto,
+          privacidad,
+          website,
+          pagina: pathname,
+          preguntas: messages.filter((m) => m.role === "user").map((m) => m.content),
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string; error?: string } | null;
+      if (res.ok && data?.ok) {
+        trackLead("chat");
+        setPhase("done");
+        setMessages((prev) => [
+          ...prev,
+          { id: `${Date.now()}-ok`, role: "assistant", content: data.message || "", timestamp: new Date() },
+        ]);
+      } else {
+        setFormError(data?.error || t.formError);
+      }
+    } catch {
+      setFormError(t.formError);
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -300,6 +401,62 @@ export default function ChatWidget() {
               </div>
             )}
 
+            {/* Formulario de datos de contacto dentro del chat */}
+            {phase === "contact" && (
+              <form onSubmit={handleContact} className="border border-[#8B7560]/40 bg-paper p-3.5 space-y-2.5" noValidate>
+                <input
+                  type="text"
+                  value={nombre}
+                  onChange={(e) => setNombre(e.target.value)}
+                  maxLength={AI_LIMITS.maxNombre}
+                  placeholder={t.formName}
+                  autoComplete="name"
+                  className="w-full bg-white border border-ink/15 focus:border-[#8B7560] px-3 py-2 text-sm text-ink placeholder-mid focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={contacto}
+                  onChange={(e) => setContacto(e.target.value)}
+                  maxLength={AI_LIMITS.maxContacto}
+                  placeholder={t.formContact}
+                  autoComplete="tel"
+                  className="w-full bg-white border border-ink/15 focus:border-[#8B7560] px-3 py-2 text-sm text-ink placeholder-mid focus:outline-none"
+                />
+                {/* Campo trampa para bots: oculto para las personas */}
+                <input
+                  type="text"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                <label className="flex items-start gap-2 text-[11px] text-mid">
+                  <input
+                    type="checkbox"
+                    checked={privacidad}
+                    onChange={(e) => setPrivacidad(e.target.checked)}
+                    className="mt-0.5 h-3.5 w-3.5 accent-[#8B7560]"
+                  />
+                  <span>
+                    {t.formPrivacy}{" "}
+                    <Link href={localizedPath(ROUTES.privacy, locale)} className="underline underline-offset-2 hover:text-ink">
+                      {t.formPrivacyLink}
+                    </Link>
+                  </span>
+                </label>
+                {formError && <p className="text-[11px] text-red-700">{formError}</p>}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="w-full bg-bronze hover:bg-[#75624F] text-white text-xs font-semibold py-2.5 disabled:opacity-50 transition-colors"
+                >
+                  {sending ? t.formSending : t.formSend}
+                </button>
+              </form>
+            )}
+
             <div ref={messagesEndRef} />
           </div>
 
@@ -319,13 +476,13 @@ export default function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={AI_LIMITS.maxMessageChars}
                 onKeyDown={handleKeyDown}
-                placeholder={t.placeholder}
-                disabled={isLoading}
+                placeholder={inputClosed ? t.closedInput : t.placeholder}
+                disabled={isLoading || inputClosed}
                 className="flex-1 bg-paper border border-ink/15 focus:border-[#8B7560] focus:ring-1 focus:ring-[#8B7560]/30 px-3.5 py-2.5 text-sm text-ink placeholder-mid focus:outline-none transition-colors shadow-xs"
               />
               <button
                 type="submit"
-                disabled={!input.trim() || isLoading}
+                disabled={!input.trim() || isLoading || inputClosed}
                 aria-label={t.send}
                 className="flex items-center justify-center w-10 h-10 bg-bronze hover:bg-[#75624F] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 flex-shrink-0"
               >
@@ -336,8 +493,18 @@ export default function ChatWidget() {
                 )}
               </button>
             </form>
-            <div className="text-[10px] text-center text-mid mt-2">
-              {t.footer}
+            <div className="flex items-center justify-between text-[10px] text-mid mt-2">
+              <span>{phase === "chat" && userTurns > 0 ? t.turnsLeft(turnsLeft) : t.footer}</span>
+              {phase === "chat" && (
+                <button
+                  type="button"
+                  onClick={() => setPhase("contact")}
+                  className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-ink"
+                >
+                  <UserRound className="w-3 h-3" />
+                  {t.leaveDetails}
+                </button>
+              )}
             </div>
           </div>
         </div>
