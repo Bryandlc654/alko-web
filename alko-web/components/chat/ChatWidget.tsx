@@ -122,6 +122,54 @@ const COPY: Record<Locale, {
   },
 };
 
+/**
+ * Texto que aparece letra a letra, como si el asistente lo estuviera escribiendo. La velocidad se
+ * adapta para que ninguna respuesta tarde más de unos 2,5 s. Con «reducir movimiento» activado se
+ * muestra de golpe. Los lectores de pantalla reciben el texto completo desde el principio.
+ */
+const TYPE_TICK_MS = 20;
+const TYPE_MAX_MS = 2500;
+
+function TypewriterText({ text, onTick, onDone }: { text: string; onTick?: () => void; onDone?: () => void }) {
+  const [shown, setShown] = useState(0);
+  const cb = useRef({ onTick, onDone });
+  cb.current = { onTick, onDone };
+
+  useEffect(() => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !text) {
+      setShown(text.length);
+      cb.current.onDone?.();
+      return;
+    }
+    const step = Math.max(1, Math.ceil(text.length / (TYPE_MAX_MS / TYPE_TICK_MS)));
+    let n = 0;
+    const timer = window.setInterval(() => {
+      n = Math.min(text.length, n + step);
+      setShown(n);
+      cb.current.onTick?.();
+      if (n >= text.length) {
+        window.clearInterval(timer);
+        cb.current.onDone?.();
+      }
+    }, TYPE_TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [text]);
+
+  const typing = shown < text.length;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.slice(0, shown)}
+        {typing && (
+          <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-bronze animate-pulse" />
+        )}
+      </span>
+    </>
+  );
+}
+
 function welcomeMessage(locale: Locale): Message {
   return { id: "welcome", role: "assistant", content: COPY[locale].welcome, timestamp: new Date() };
 }
@@ -146,16 +194,29 @@ export default function ChatWidget() {
   const [website, setWebsite] = useState(""); // campo trampa
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
+  /** Mensaje del asistente que se está escribiendo (animación); mientras, no se puede enviar otro. */
+  const [typingId, setTypingId] = useState<string | null>(null);
   const pathname = usePathname();
 
   const userTurns = messages.filter((m) => m.role === "user").length;
   const turnsLeft = Math.max(0, AI_LIMITS.maxUserTurns - userTurns);
   const inputClosed = phase !== "chat" || turnsLeft === 0;
+  const busy = isLoading || typingId !== null;
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+  /** Durante la escritura se sigue el texto sin animación de scroll (evita tirones). */
+  const followTyping = () => {
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
+  };
+
+  /** Añade una respuesta del asistente que se mostrará con la animación de escritura. */
+  const addTypedReply = (content: string, id = `${Date.now()}-a`) => {
+    setMessages((prev) => [...prev, { id, role: "assistant", content, timestamp: new Date() }]);
+    setTypingId(id);
   };
 
   useEffect(() => {
@@ -163,11 +224,11 @@ export default function ChatWidget() {
       scrollToBottom();
       setTimeout(() => inputRef.current?.focus(), 150);
     }
-  }, [isOpen, messages]);
+  }, [isOpen, messages, typingId]);
 
   const handleSend = async (textToSend?: string) => {
     const text = (textToSend ?? input).trim();
-    if (!text || isLoading || inputClosed) return;
+    if (!text || busy || inputClosed) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -201,24 +262,11 @@ export default function ChatWidget() {
       const content = (data as { content?: unknown } | null)?.content;
       const askContact = (data as { askContact?: unknown } | null)?.askContact === true;
 
-      const botMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: typeof content === "string" && content ? content : AI_MESSAGES.failed,
-        timestamp: new Date(),
-      };
-
-      setMessages((prev) => [...prev, botMessage]);
+      addTypedReply(typeof content === "string" && content ? content : AI_MESSAGES.failed);
       if (askContact || !res.ok) setPhase("contact");
     } catch {
       // Sin conexión o petición cancelada.
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: AI_MESSAGES.failed,
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, errorMessage]);
+      addTypedReply(AI_MESSAGES.failed);
       setPhase("contact");
     } finally {
       setIsLoading(false);
@@ -227,6 +275,7 @@ export default function ChatWidget() {
 
   const handleReset = () => {
     setMessages([welcomeMessage(locale)]);
+    setTypingId(null);
     setPhase("chat");
     setFormError("");
     setPrivacidad(false);
@@ -258,10 +307,7 @@ export default function ChatWidget() {
       if (res.ok && data?.ok) {
         trackLead("chat");
         setPhase("done");
-        setMessages((prev) => [
-          ...prev,
-          { id: `${Date.now()}-ok`, role: "assistant", content: data.message || "", timestamp: new Date() },
-        ]);
+        if (data.message) addTypedReply(data.message, `${Date.now()}-ok`);
       } else {
         setFormError(data?.error || t.formError);
       }
@@ -347,7 +393,15 @@ export default function ChatWidget() {
                         : "bg-[#8B7560] text-white border border-[#75624F] "
                     }`}
                   >
-                    {m.content}
+                    {m.id === typingId ? (
+                      <TypewriterText
+                        text={m.content}
+                        onTick={followTyping}
+                        onDone={() => setTypingId((id) => (id === m.id ? null : id))}
+                      />
+                    ) : (
+                      m.content
+                    )}
                     <div
                       className={`text-[10px] mt-1.5 select-none ${
                         isAssistant ? "text-mid" : "text-paper/80 text-right"
@@ -402,7 +456,7 @@ export default function ChatWidget() {
             )}
 
             {/* Formulario de datos de contacto dentro del chat */}
-            {phase === "contact" && (
+            {phase === "contact" && !typingId && (
               <form onSubmit={handleContact} className="border border-[#8B7560]/40 bg-paper p-3.5 space-y-2.5" noValidate>
                 <input
                   type="text"
@@ -477,12 +531,12 @@ export default function ChatWidget() {
                 maxLength={AI_LIMITS.maxMessageChars}
                 onKeyDown={handleKeyDown}
                 placeholder={inputClosed ? t.closedInput : t.placeholder}
-                disabled={isLoading || inputClosed}
+                disabled={busy || inputClosed}
                 className="flex-1 bg-paper border border-ink/15 focus:border-[#8B7560] focus:ring-1 focus:ring-[#8B7560]/30 px-3.5 py-2.5 text-sm text-ink placeholder-mid focus:outline-none transition-colors shadow-xs"
               />
               <button
                 type="submit"
-                disabled={!input.trim() || isLoading || inputClosed}
+                disabled={!input.trim() || busy || inputClosed}
                 aria-label={t.send}
                 className="flex items-center justify-center w-10 h-10 bg-bronze hover:bg-[#75624F] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 flex-shrink-0"
               >
