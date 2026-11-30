@@ -2,7 +2,7 @@
 
 import Image from "@/components/ui/Image";
 import Link from "next/link";
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useCallback, useMemo, useState, useEffect, useRef } from "react";
 import { ROUTES } from "@/lib/site";
 import ExclusiveSeal, { EXCLUSIVE_GOLD } from "@/components/ui/ExclusiveSeal";
 import type { Project } from "@/lib/types";
@@ -56,15 +56,16 @@ export default function ProjectsGallery({ projects, locale = "es" }: { projects:
   const visibleProjects = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
 
-  const loadMore = () => {
+  const total = filtered.length;
+  const loadMore = useCallback(() => {
     if (isLoadingMore || !hasMore) return;
     setIsLoadingMore(true);
     // Simular una ligera pausa fluida para renderizado elegante
     setTimeout(() => {
-      setVisibleCount((prev) => Math.min(prev + LOAD_MORE_STEP, filtered.length));
+      setVisibleCount((prev) => Math.min(prev + LOAD_MORE_STEP, total));
       setIsLoadingMore(false);
     }, 300);
-  };
+  }, [isLoadingMore, hasMore, total]);
 
   // IntersectionObserver para cargar automáticamente con scroll cuando el usuario llega al final
   useEffect(() => {
@@ -85,10 +86,8 @@ export default function ProjectsGallery({ projects, locale = "es" }: { projects:
       observer.observe(currentSentinel);
     }
 
-    return () => {
-      if (currentSentinel) observer.unobserve(currentSentinel);
-    };
-  }, [hasMore, visibleCount, filtered.length, isLoadingMore]);
+    return () => observer.disconnect();
+  }, [hasMore, loadMore]);
 
   const filters = [{ name: ALL, count: projects.length }, ...types];
 
