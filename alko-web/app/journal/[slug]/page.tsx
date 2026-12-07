@@ -1,5 +1,5 @@
 import ArticleDetailPage, { articleMetadata } from "@/components/journal/ArticleDetailPage";
-import { getArticles } from "@/lib/wordpress";
+import { getArticles } from "@/lib/data";
 
 export const revalidate = 60;
 

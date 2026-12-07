@@ -1,7 +1,7 @@
 /**
  * Modelo de dominio compartido por toda la aplicación.
  *
- * Estos tipos son el contrato entre la capa de datos (WordPress o contenido por
+ * Estos tipos son el contrato entre la capa de datos (MySQL del panel o contenido por
  * defecto) y los componentes de la interfaz. Cualquier fuente de contenido debe
  * entregar estos objetos, de modo que añadir un CMS o una nueva sección no
  * obligue a tocar los componentes de presentación.

@@ -2,17 +2,15 @@ import { MetadataRoute } from "next";
 import { languageAlternates, localizedPath } from "@/lib/i18n";
 import { ROUTES, SITE } from "@/lib/site";
 import { ARTICLES_EN, GUIDES_EN } from "@/lib/i18n/journal-content";
-import { getArticles, getGuides, getNews, getProjects, getSectors } from "@/lib/wordpress";
+import { getArticles, getGuides, getProjects, getSectors } from "@/lib/data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, sectors, articleList, news, guides] = await Promise.all([
+  const [projects, sectors, articles, guides] = await Promise.all([
     getProjects(),
     getSectors(),
     getArticles(50),
-    getNews(50),
     getGuides(),
   ]);
-  const articles = [...articleList, ...news];
 
   // Sin repetir (artículos y Journal comparten base) y sin la base de guías, que no es una página.
   const staticRoutes: MetadataRoute.Sitemap = [...new Set<string>(Object.values(ROUTES))]

@@ -7,23 +7,25 @@ import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ChatWidget from "@/components/chat/ChatWidget";
 import ContactModalProvider from "@/components/contact/ContactModalProvider";
 import SiteScripts from "@/components/SiteScripts";
+import CookieBanner from "@/components/consent/CookieBanner";
+import { analyticsConfigured, consentBootstrapScript } from "@/lib/analytics";
 import RouteLoader from "@/components/RouteLoader";
 import SiteShell from "@/components/layout/SiteShell";
-import { getSectors, getSettings } from "@/lib/wordpress";
+import { getSectors, getSettings } from "@/lib/data";
 import { OG_IMAGE, SITE } from "@/lib/site";
 import { DIVISION_OPTIONS } from "@/lib/divisions";
 
 // Dirección V3: Manrope (titulares, peso Light) + DM Sans (cuerpo).
+// Fuentes variables (un solo archivo con todos los pesos). Con pesos sueltos, Google Fonts a veces
+// devuelve URLs /l/font?kit=… sin extensión y next/font rompe la build.
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   style: ["normal"],
   variable: "--font-dm-sans",
   display: "swap",
@@ -77,6 +79,12 @@ export default async function RootLayout({
   return (
     // lang lo ajusta /en (script) y SiteShell al navegar: es la única diferencia esperada.
     <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+      {analyticsConfigured && (
+        <head>
+          {/* Consentimiento denegado por defecto: Google solo se carga si el visitante acepta. */}
+          <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript() }} />
+        </head>
+      )}
       <body
         className={`${manrope.variable} ${dmSans.variable} bg-stone-950 text-white font-sans antialiased overflow-x-hidden selection:bg-piedra selection:text-ink`}
       >
@@ -107,6 +115,7 @@ export default async function RootLayout({
                 )}
                 <RouteLoader />
                 <SiteScripts />
+                <CookieBanner />
               </>
             }
           >

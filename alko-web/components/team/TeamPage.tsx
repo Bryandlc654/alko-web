@@ -11,7 +11,7 @@ import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/l
 import { TEAM_COPY } from "@/lib/i18n/team";
 import { pageJsonLd } from "@/lib/seo";
 import { METHOD_HREF, OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
-import { getSettings } from "@/lib/wordpress";
+import { getSettings } from "@/lib/data";
 
 const HEADER_IMAGE = "/equipo-header.jpg";
 

@@ -10,16 +10,13 @@ import {
 } from "@/lib/contact/config";
 import { clientIp, isSameOrigin } from "@/lib/http";
 import { createRateLimiter } from "@/lib/rate-limit";
-import { WP_API_URL } from "@/lib/wordpress/client";
 import { saveDbLead } from "@/lib/db/mysql";
+import { sendLeadNotificationEmail } from "@/lib/email/mailer";
+import type { Lead } from "@/lib/types";
 
 export const runtime = "nodejs";
 
 const checkRateLimit = createRateLimiter();
-
-/** Formularios de Fluent Forms en WordPress (Fluent Forms › Todos los formularios). */
-const FORM_RAPIDO = Number(process.env.FLUENTFORM_QUICK_ID) || 3;
-const FORM_PROYECTO = Number(process.env.FLUENTFORM_PROJECT_ID) || 4;
 
 function fail(error: string, status: number, headers?: Record<string, string>) {
   return NextResponse.json(
@@ -68,9 +65,7 @@ export async function POST(req: NextRequest) {
   const origen = text(data, "origen", CONTACT_LIMITS.maxOrigen) || "Web ALKO";
   const nombre = text(data, "nombre", CONTACT_LIMITS.maxNombre);
 
-  let formId: number;
-  let fields: Record<string, string>;
-  let savedLead: any = null;
+  let lead: Omit<Lead, "id" | "creadoEn">;
 
   if (rapido) {
     const email = text(data, "email", CONTACT_LIMITS.maxEmail);
@@ -82,22 +77,14 @@ export async function POST(req: NextRequest) {
       return fail(CONTACT_MESSAGES.invalid, 400);
     }
 
-    formId = FORM_RAPIDO;
-    fields = { nombre, email, telefono, origen };
-
-    // GUARDAR EN BASE DE DATOS CRM
-    try {
-      savedLead = await saveDbLead({
-        tipoFormulario: "rapido",
-        nombre,
-        email: email || undefined,
-        telefono: telefono || undefined,
-        origen,
-        estado: "nuevo",
-      });
-    } catch (dbErr) {
-      console.warn("Aviso al guardar lead en base de datos:", dbErr);
-    }
+    lead = {
+      tipoFormulario: "rapido",
+      nombre,
+      email: email || undefined,
+      telefono: telefono || undefined,
+      origen,
+      estado: "nuevo",
+    };
   } else {
     const tipo = text(data, "tipo", CONTACT_LIMITS.maxTipo);
     const ubicacion = text(data, "ubicacion", CONTACT_LIMITS.maxUbicacion);
@@ -107,69 +94,46 @@ export async function POST(req: NextRequest) {
     const fecha = option(text(data, "fecha", 80), FECHAS);
     const presupuesto = option(text(data, "presupuesto", 80), PRESUPUESTOS);
     const mensaje = text(data, "mensaje", 2000) || text(data, "detalles", 2000);
+    const kind = contactKind(contacto);
 
-    if (!tipo || !nombre || !contactKind(contacto)) {
+    if (!tipo || !nombre || !kind) {
       return fail(CONTACT_MESSAGES.invalid, 400);
     }
 
-    formId = FORM_PROYECTO;
-    fields = {
-      tipo,
-      ubicacion,
-      superficie: superficie ? `${superficie} m²` : "",
-      situacion,
-      fecha,
-      presupuesto,
+    lead = {
+      tipoFormulario: "presupuesto",
       nombre,
       contacto,
-      planos: "",
+      email: kind === "email" ? contacto : undefined,
+      telefono: kind === "phone" ? contacto : undefined,
+      tipo,
+      ubicacion: ubicacion || undefined,
+      superficie: superficie ? `${superficie} m²` : undefined,
+      situacion: situacion || undefined,
+      fecha: fecha || undefined,
+      presupuesto: presupuesto || undefined,
+      mensaje: mensaje || undefined,
       origen,
+      estado: "nuevo",
     };
-
-    // GUARDAR EN BASE DE DATOS CRM
-    try {
-      const isEmail = contactKind(contacto) === "email";
-      const isPhone = contactKind(contacto) === "phone";
-
-      savedLead = await saveDbLead({
-        tipoFormulario: "presupuesto",
-        nombre,
-        contacto,
-        email: isEmail ? contacto : undefined,
-        telefono: isPhone ? contacto : undefined,
-        tipo,
-        ubicacion: ubicacion || undefined,
-        superficie: superficie ? `${superficie} m²` : undefined,
-        situacion: situacion || undefined,
-        fecha: fecha || undefined,
-        presupuesto: presupuesto || undefined,
-        mensaje: mensaje || undefined,
-        origen,
-        estado: "nuevo",
-      });
-    } catch (dbErr) {
-      console.warn("Aviso al guardar lead en base de datos:", dbErr);
-    }
   }
 
-  // 5. Envío opcional a Fluent Forms de WordPress si está disponible
-  if (WP_API_URL) {
-    const body = new URLSearchParams({
-      action: "fluentform_submit",
-      form_id: String(formId),
-      data: new URLSearchParams(fields).toString(),
-    });
-
-    fetch(`${WP_API_URL}/wp-admin/admin-ajax.php`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
-    }).catch((wpErr) => {
-      console.warn("[WP FluentForms] Aviso al enviar a WordPress:", wpErr);
-    });
+  // 5. Guardar en el CRM del panel
+  let savedLead: Lead | null = null;
+  try {
+    savedLead = await saveDbLead(lead);
+  } catch (dbErr) {
+    console.warn("Aviso al guardar lead en base de datos:", dbErr);
   }
+
+  // 6. Aviso por correo (SMTP de Amazon SES, configurado en /admin/ajustes). Se envía aunque el
+  // guardado haya fallado, para no perder la solicitud.
+  const emailed = await sendLeadNotificationEmail(
+    savedLead ?? { ...lead, id: "sin-guardar", creadoEn: new Date().toISOString() },
+  );
+
+  // Si no se ha podido ni guardar ni avisar, la solicitud se perdería: mejor decírselo al visitante.
+  if (!savedLead && !emailed) return fail(CONTACT_MESSAGES.failed, 502);
 
   return NextResponse.json(
     { ok: true, leadId: savedLead?.id },

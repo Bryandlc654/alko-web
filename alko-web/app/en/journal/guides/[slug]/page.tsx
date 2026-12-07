@@ -1,6 +1,6 @@
 import GuideDetailPage, { guideMetadata } from "@/components/journal/GuideDetailPage";
 import { GUIDES_EN } from "@/lib/i18n/journal-content";
-import { getGuides } from "@/lib/wordpress";
+import { getGuides } from "@/lib/data";
 
 export const revalidate = 60;
 

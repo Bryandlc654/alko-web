@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { deleteGithubUpload, githubMediaEnabled, listGithubUploads } from "./github-media";
+import { deleteS3Upload, listS3Uploads, s3MediaEnabled } from "./s3-media";
 
 export interface MediaItem {
   /** Identificador estable para borrar: nombre del archivo dentro de su origen. */
@@ -32,13 +32,13 @@ function readImages(dir: string): { name: string; size: number }[] {
 }
 
 /**
- * Biblioteca de medios: las imágenes subidas desde el panel (GitHub en producción, public/uploads en local)
+ * Biblioteca de medios: las imágenes subidas desde el panel (S3 + CloudFront en producción, public/uploads en local)
  * y las imágenes fijas de la web (carpeta public/). Las subidas van primero, de la más reciente a la más antigua.
  */
 export async function listMedia(): Promise<MediaItem[]> {
   let uploads: MediaItem[];
-  if (githubMediaEnabled()) {
-    uploads = (await listGithubUploads()).map((item) => ({
+  if (s3MediaEnabled()) {
+    uploads = (await listS3Uploads()).map((item) => ({
       id: item.name,
       url: item.url,
       name: item.name,
@@ -75,10 +75,8 @@ export async function listMedia(): Promise<MediaItem[]> {
 /** Borra una imagen subida desde el panel. Las imágenes fijas de la web no se pueden borrar. */
 export async function deleteMedia(name: string): Promise<void> {
   if (!/^[a-z0-9_.-]+$/i.test(name) || !IMAGE_EXT.test(name)) throw new Error("Nombre de archivo no válido");
-  if (githubMediaEnabled()) {
-    const found = (await listGithubUploads()).find((item) => item.name === name);
-    if (!found) throw new Error("La imagen no existe");
-    await deleteGithubUpload(name, found.sha);
+  if (s3MediaEnabled()) {
+    await deleteS3Upload(name);
     return;
   }
   const filePath = path.join(LOCAL_UPLOADS, name);

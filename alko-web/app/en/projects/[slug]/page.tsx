@@ -1,5 +1,5 @@
 import ProjectDetailPage, { projectMetadata } from "@/components/projects/ProjectDetailPage";
-import { getProjects } from "@/lib/wordpress";
+import { getProjects } from "@/lib/data";
 
 export const revalidate = 60;
 

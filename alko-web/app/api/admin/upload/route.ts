@@ -4,7 +4,7 @@ import path from "path";
 import sharp from "sharp";
 import { getSession } from "@/lib/auth/server-session";
 import { canUseMedia } from "@/lib/auth/rbac";
-import { githubMediaEnabled, uploadImageToGithub } from "@/lib/github-media";
+import { s3MediaEnabled, uploadImageToS3 } from "@/lib/s3-media";
 
 const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB máximo
@@ -67,10 +67,10 @@ export async function POST(req: Request) {
       .slice(0, 40);
 
     const fileName = `${baseName}-${Date.now()}.webp`;
-    // Con GITHUB_TOKEN las imágenes viven en GitHub; sin él (desarrollo local) se guardan en public/uploads.
+    // En producción las imágenes van a S3 (servidas por CloudFront); en desarrollo local, a public/uploads.
     let publicUrl: string;
-    if (githubMediaEnabled()) {
-      publicUrl = await uploadImageToGithub(fileName, buffer);
+    if (s3MediaEnabled()) {
+      publicUrl = await uploadImageToS3(fileName, buffer);
     } else {
       const uploadDir = path.join(process.cwd(), "public", "uploads");
       fs.mkdirSync(uploadDir, { recursive: true });

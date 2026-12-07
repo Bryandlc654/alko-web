@@ -3,14 +3,13 @@
 import { useState } from "react";
 import NextImage, { type ImageProps } from "next/image";
 
-/** Las fotos subidas desde el panel viven en la rama «media» de GitHub. */
-const UPLOADS_HOST = "https://raw.githubusercontent.com/";
+/** Las fotos subidas desde el panel se sirven desde CloudFront (bucket S3 de imágenes). */
+const MEDIA_URL = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\/+$/, "");
 
 /**
  * next/image con dos añadidos:
- * - Las fotos subidas desde el panel se sirven tal cual desde GitHub. Ya se suben redimensionadas
- *   a 1920 px en WebP, y pasarlas otra vez por el optimizador de Render era lento: con varias a la
- *   vez (carrusel, galería de un proyecto) algunas no llegaban a cargar.
+ * - Las fotos subidas desde el panel se sirven tal cual desde CloudFront. Ya se suben redimensionadas
+ *   a 1920 px en WebP; pasarlas otra vez por el optimizador del servidor solo añadía espera.
  * - Hasta que la foto termina de cargar se ve un bloque gris que late (skeleton). `skeleton={false}`
  *   lo quita, para logos o imágenes con transparencia.
  */
@@ -23,7 +22,7 @@ export default function Image({
   ...props
 }: ImageProps & { skeleton?: boolean }) {
   const [loaded, setLoaded] = useState(false);
-  const isUpload = typeof src === "string" && src.startsWith(UPLOADS_HOST);
+  const isUpload = typeof src === "string" && Boolean(MEDIA_URL) && src.startsWith(`${MEDIA_URL}/`);
   const pending = skeleton && !loaded;
   return (
     <NextImage

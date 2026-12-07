@@ -1,0 +1,109 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Correo saliente de alkoreformas.com con Amazon SES (eu-west-3) - identidad de dominio con Easy DKIM,
+  registros DNS en Route 53 y usuario IAM que solo puede enviar desde ese dominio (credenciales SMTP).
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: alkoreformas.com
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Default: Z00260392UCU1U205KSTE
+  SpfValue:
+    Type: String
+    Description: SPF del dominio. Google Workspace envia el correo de los buzones; SES firma con DKIM propio.
+    Default: v=spf1 include:_spf.google.com ~all
+  DmarcValue:
+    Type: String
+    Description: Politica DMARC. Empieza en p=none (solo observa) para no afectar al correo existente.
+    Default: v=DMARC1; p=none
+
+Resources:
+  EmailIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref DomainName
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+      FeedbackAttributes:
+        EmailForwardingEnabled: true
+
+  DkimRecord1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt EmailIdentity.DkimDNSTokenName1
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords:
+        - !GetAtt EmailIdentity.DkimDNSTokenValue1
+
+  DkimRecord2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt EmailIdentity.DkimDNSTokenName2
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords:
+        - !GetAtt EmailIdentity.DkimDNSTokenValue2
+
+  DkimRecord3:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt EmailIdentity.DkimDNSTokenName3
+      Type: CNAME
+      TTL: "1800"
+      ResourceRecords:
+        - !GetAtt EmailIdentity.DkimDNSTokenValue3
+
+  SpfRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: TXT
+      TTL: "3600"
+      ResourceRecords:
+        - !Sub '"${SpfValue}"'
+
+  DmarcRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub _dmarc.${DomainName}
+      Type: TXT
+      TTL: "3600"
+      ResourceRecords:
+        - !Sub '"${DmarcValue}"'
+
+  SmtpUser:
+    Type: AWS::IAM::User
+    Properties:
+      Path: /ses/
+      Policies:
+        - PolicyName: ses-send-only-alkoreformas
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: SendOnlyFromDomainIdentity
+                Effect: Allow
+                Action:
+                  - ses:SendRawEmail
+                  - ses:SendEmail
+                Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${DomainName}
+                Condition:
+                  StringLike:
+                    ses:FromAddress: !Sub "*@${DomainName}"
+      Tags:
+        - Key: app
+          Value: alkoreformas-web
+
+Outputs:
+  SmtpUserName:
+    Description: Usuario IAM para generar las credenciales SMTP (la clave se crea aparte y no se guarda aqui).
+    Value: !Ref SmtpUser
+  SmtpEndpoint:
+    Value: !Sub email-smtp.${AWS::Region}.amazonaws.com

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/site";
@@ -28,7 +29,7 @@ interface Sent {
 /**
  * Formulario «Cuéntanos tu proyecto» (pensado para ir sobre fondo oscuro).
  *
- * Se envía a /api/contacto (que lo guarda en Fluent Forms). Solo son obligatorios el tipo de
+ * Se envía a /api/contacto (que lo guarda en el CRM del panel y avisa por correo). Solo son obligatorios el tipo de
  * proyecto, el nombre y un teléfono o email; el resto es opcional.
  */
 export default function ContactForm({
@@ -114,6 +115,7 @@ export default function ContactForm({
           ubicacion: value("ubicacion"),
         });
         setStatus("sent");
+        trackLead("formulario-proyecto");
         onSent?.();
         form.reset();
         return;

@@ -15,7 +15,7 @@ import { HOME_COPY } from "@/lib/i18n/home";
 import { pageJsonLd } from "@/lib/seo";
 import { METHOD_HREF, OG_IMAGE, ogImage, siteKeywords, ROUTES, SITE } from "@/lib/site";
 import { getDbNosotrosPageContent } from "@/lib/db/mysql";
-import { getFabricantes, getProjects, getSectors, getSettings } from "@/lib/wordpress";
+import { getFabricantes, getProjects, getSectors, getSettings } from "@/lib/data";
 
 /** Imágenes por defecto del bloque «Más sobre ALKO» (personas: es de lo que tratan esas páginas). */
 export const ABOUT_LINK_IMAGES = { team: "/equipo-header.jpg", careers: "/equipo-pasillo.jpg" } as const;

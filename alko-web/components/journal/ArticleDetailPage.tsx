@@ -17,7 +17,7 @@ import { GUIDES_HREF, OG_IMAGE, ROUTES, SITE, ogImage, siteKeywords } from "@/li
 import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/lib/i18n";
 import { ARTICLE_PAGE_COPY } from "@/lib/i18n/article-page";
 import { localizeArticle } from "@/lib/i18n/journal";
-import { getArticleBySlug, getArticles } from "@/lib/wordpress";
+import { getArticleBySlug, getArticles } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
 
 /** Metadatos de una página del Journal en cada idioma, con canonical propio y alternativas hreflang. */
