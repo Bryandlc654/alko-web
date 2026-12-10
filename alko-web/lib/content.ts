@@ -1453,14 +1453,13 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
   headerDescripcion: "Estudio de construcción y reformas integrales en Madrid. Menos interfaces, más control.",
   headerBgImage: "/nosotros-header.jpg",
 
-  introTag: "Sobre ALKO · Desde 1996",
+  introTag: "Sobre ALKO · Experiencia técnica en proyectos de construcción y reforma",
   introTitulo: "Un criterio único para cada obra.",
   introLead: "Construimos y reformamos espacios en los que querrías vivir y trabajar, con un único responsable desde la primera visita hasta la entrega.",
   introCol1: "Coordinamos proyecto, compras, instalaciones y acabados bajo una misma dirección técnica. Así cada decisión se toma con toda la obra a la vista.",
   introCol2: "Reformas integrales, obra nueva y adecuaciones de viviendas, oficinas y espacios comerciales, sin intermediarios ni imprevistos.",
 
   cifras: [
-    { valor: "1996", etiqueta: "Construyendo y reformando en Madrid" },
     { valor: "1", etiqueta: "Interlocutor para todo el proyecto" },
     { valor: "7", etiqueta: "Servicios y sectores especializados" },
     { valor: "6", etiqueta: "Fases de control por obra" },
