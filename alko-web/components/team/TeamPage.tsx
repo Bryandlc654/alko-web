@@ -50,6 +50,9 @@ export default async function TeamPage({ locale }: { locale: Locale }) {
     ...m,
     rol: es ? m.rol : t.roles[m.rol.trim()] ?? m.rol,
   }));
+  // Sin personas validadas en el panel, el equipo se presenta por departamentos, sin nombres.
+  const byDepartment = miembros.length === 0;
+  const departments = t.departments.items;
 
   // En castellano manda el panel (con el diccionario de respaldo); en inglés, el diccionario.
   const pick = (value: string | undefined, fallback: string) => (es && value) || fallback;
@@ -95,8 +98,12 @@ export default async function TeamPage({ locale }: { locale: Locale }) {
         aside={
           <dl className="grid grid-cols-2 border-t border-ink/15">
             <div className="pt-5 pr-4">
-              <dt className="text-[10px] uppercase tracking-[0.22em] text-mid">{t.stats.people}</dt>
-              <dd className="display-title mt-2 text-4xl">{String(miembros.length).padStart(2, "0")}</dd>
+              <dt className="text-[10px] uppercase tracking-[0.22em] text-mid">
+                {byDepartment ? t.stats.departments : t.stats.people}
+              </dt>
+              <dd className="display-title mt-2 text-4xl">
+                {String(byDepartment ? departments.length : miembros.length).padStart(2, "0")}
+              </dd>
             </div>
             <div className="border-l border-ink/15 pl-4 pt-5">
               <dt className="text-[10px] uppercase tracking-[0.22em] text-mid">{t.stats.lead}</dt>
@@ -118,24 +125,45 @@ export default async function TeamPage({ locale }: { locale: Locale }) {
         </Link>
       </EditorialSection>
 
-      {/* 02 · Profesionales: solo nombre y función, sin fotos. */}
-      <EditorialSection tone="white" number="02" label={c.gridTag} title={c.gridTitle} intro={c.gridIntro}>
-        <ul className="grid grid-cols-1 border-t border-ink/15 sm:grid-cols-2">
-          {miembros.map((m, i) => (
-            <li
-              key={m.nombre + i}
-              className="reveal-item group flex items-baseline gap-6 border-b border-ink/15 py-7 sm:py-9 sm:odd:pr-8 sm:even:border-l sm:even:pl-8"
-              style={{ transitionDelay: `${(i % 2) * 80}ms` }}
-            >
-              <span className="w-8 shrink-0 text-[10px] tracking-[0.22em] text-bronze">{String(i + 1).padStart(2, "0")}</span>
-              <div className="min-w-0 flex-1">
-                <h3 className="display-title text-2xl leading-tight sm:text-3xl">{m.nombre}</h3>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-mid">{m.rol}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </EditorialSection>
+      {/* 02 · Departamentos, mientras no haya personas validadas en el panel. */}
+      {byDepartment ? (
+        <EditorialSection tone="white" number="02" label={c.gridTag} title={t.departments.title} intro={t.departments.intro}>
+          <ul className="grid grid-cols-1 border-t border-ink/15 sm:grid-cols-2">
+            {departments.map((d, i) => (
+              <li
+                key={d.title}
+                className="reveal-item flex items-baseline gap-6 border-b border-ink/15 py-7 sm:py-9 sm:odd:pr-8 sm:even:border-l sm:even:pl-8"
+                style={{ transitionDelay: `${(i % 2) * 80}ms` }}
+              >
+                <span className="w-8 shrink-0 text-[10px] tracking-[0.22em] text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="display-title text-2xl leading-tight sm:text-3xl">{d.title}</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-mid">{d.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </EditorialSection>
+      ) : (
+        /* 02 · Profesionales: solo nombre y función, sin fotos. */
+        <EditorialSection tone="white" number="02" label={c.gridTag} title={c.gridTitle} intro={c.gridIntro}>
+          <ul className="grid grid-cols-1 border-t border-ink/15 sm:grid-cols-2">
+            {miembros.map((m, i) => (
+              <li
+                key={m.nombre + i}
+                className="reveal-item group flex items-baseline gap-6 border-b border-ink/15 py-7 sm:py-9 sm:odd:pr-8 sm:even:border-l sm:even:pl-8"
+                style={{ transitionDelay: `${(i % 2) * 80}ms` }}
+              >
+                <span className="w-8 shrink-0 text-[10px] tracking-[0.22em] text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="display-title text-2xl leading-tight sm:text-3xl">{m.nombre}</h3>
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-mid">{m.rol}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </EditorialSection>
+      )}
 
       <EditorialCta
         label={t.cta.label}

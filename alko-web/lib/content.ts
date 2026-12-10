@@ -1581,38 +1581,9 @@ export const DEFAULT_SERVICIOS_PAGE_CONTENT: import('./types').ServiciosPageCont
 };
 
 
-export const DEFAULT_EQUIPO_MEMBERS: import('./types').MiembroEquipo[] = [
-  {
-    nombre: "Alejandro Kort",
-    rol: "Dirección técnica",
-    foto: "/oficinas.jpg",
-  },
-  {
-    nombre: "Marta Ruiz",
-    rol: "Arquitectura",
-    foto: "/start-research-1.jpg",
-  },
-  {
-    nombre: "Javier Ortega",
-    rol: "Jefatura de obra",
-    foto: "/proceso-construccion.jpg",
-  },
-  {
-    nombre: "Laura Méndez",
-    rol: "Instalaciones",
-    foto: "/proceso-instalaciones.jpg",
-  },
-  {
-    nombre: "Diego Salas",
-    rol: "Compras y materiales",
-    foto: "/proceso-compras.jpg",
-  },
-  {
-    nombre: "Elena Castro",
-    rol: "Atención al cliente",
-    foto: "/proceso-entrega.jpg",
-  },
-];
+// Sin personas hasta que ALKO facilite los nombres y cargos autorizados: mientras la lista esté
+// vacía, /equipo presenta el equipo por departamentos (lib/i18n/team.ts).
+export const DEFAULT_EQUIPO_MEMBERS: import('./types').MiembroEquipo[] = [];
 
 export const DEFAULT_EQUIPO_PAGE_CONTENT: import('./types').EquipoPageContent = {
   headerBadge: "EQUIPO",

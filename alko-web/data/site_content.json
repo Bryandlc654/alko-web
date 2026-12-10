@@ -93,44 +93,7 @@
     "gridTag": "Nuestro equipo",
     "gridTitulo": "Nuestros profesionales",
     "gridDescripcion": "Perfiles que comparten un mismo criterio constructivo y una sola dirección de obra.",
-    "miembros": [
-      {
-        "nombre": "Alejandro Kort",
-        "rol": "Dirección técnica",
-        "foto": "/oficinas.jpg",
-        "id": "miembro-1"
-      },
-      {
-        "nombre": "Marta Ruiz",
-        "rol": "Arquitectura",
-        "foto": "/start-research-1.jpg",
-        "id": "miembro-2"
-      },
-      {
-        "nombre": "Javier Ortega",
-        "rol": "Jefatura de obra",
-        "foto": "/proceso-construccion.jpg",
-        "id": "miembro-3"
-      },
-      {
-        "nombre": "Laura Méndez",
-        "rol": "Instalaciones",
-        "foto": "/proceso-instalaciones.jpg",
-        "id": "miembro-4"
-      },
-      {
-        "nombre": "Diego Salas",
-        "rol": "Compras y materiales",
-        "foto": "/proceso-compras.jpg",
-        "id": "miembro-5"
-      },
-      {
-        "nombre": "Elena Castro",
-        "rol": "Atención al cliente",
-        "foto": "/proceso-entrega.jpg",
-        "id": "miembro-6"
-      }
-    ],
+    "miembros": [],
     "ctaTitulo": "¿Sumamos tu proyecto al equipo?",
     "ctaDescripcion": "Cuéntanos qué necesitas y te ponemos en contacto con la persona adecuada.",
     "ctaBgImage": "/cta-bg.jpg"
