@@ -2,10 +2,9 @@
  * Dirección V3: las cuatro divisiones comerciales de ALKO y las cinco etapas del
  * método (copy de Alko-recomendacion/BRIEF_EJECUCION_V3.md y su prototipo).
  *
- * Por ahora es contenido fijo: las landings propias de cada división
- * (/residencial/, /oficinas/…) y su edición desde el panel llegan en fases
- * posteriores. Mientras tanto cada división enlaza al servicio existente que más
- * se le parece (`sectorSlugs`) o, si no hay ninguno, al índice de servicios.
+ * ALKO trabaja en cuatro divisiones y nada más. Los servicios del panel no son divisiones:
+ * son especialidades dentro de una de ellas (`sectorSlugs`), y así se muestran en el menú,
+ * la portada y /servicios. Cada división enlaza a su bloque de /servicios (#id).
  */
 
 export interface Division {
@@ -17,7 +16,7 @@ export interface Division {
   desc: string;
   /** Imagen provisional: sustituir por obra real de ALKO con permiso fotográfico. */
   image: string;
-  /** Slugs de servicios actuales a los que puede enlazar, por orden de preferencia. */
+  /** Especialidades (slugs de los servicios del panel) de esta división, en el orden en que se muestran. */
   sectorSlugs: string[];
 }
 
@@ -29,7 +28,7 @@ export const DIVISIONS: Division[] = [
     label: "Residencial",
     desc: "Viviendas, reformas integrales y proyectos residenciales de alta gama.",
     image: "/division-residencial.jpg",
-    sectorSlugs: ["reformas-integrales", "viviendas"],
+    sectorSlugs: ["residencial", "viviendas-unifamiliares", "concierge-familias-extranjeras"],
   },
   {
     id: "corporate",
@@ -38,7 +37,7 @@ export const DIVISIONS: Division[] = [
     label: "Corporativo",
     desc: "Oficinas, sedes empresariales e implantación de empresas.",
     image: "/division-corporate.jpg",
-    sectorSlugs: ["oficinas"],
+    sectorSlugs: ["oficinas", "implantacion-de-empresas", "cabinas-acusticas-oficinas"],
   },
   {
     id: "hospitality",
@@ -47,7 +46,7 @@ export const DIVISIONS: Division[] = [
     label: "Hospitalidad y comercio",
     desc: "Hoteles, restauración, boutiques, locales comerciales y showrooms.",
     image: "/division-hospitality.jpg",
-    sectorSlugs: ["retail", "hoteles-y-locales"],
+    sectorSlugs: ["hospitality", "retail", "restauracion-de-locales"],
   },
   {
     id: "industrial",
@@ -56,7 +55,7 @@ export const DIVISIONS: Division[] = [
     label: "Industrial y técnico",
     desc: "Adecuación de naves, rehabilitación e instalaciones complejas.",
     image: "/division-industrial.jpg",
-    sectorSlugs: ["naves-industriales", "industrial"],
+    sectorSlugs: ["naves-industriales", "carpinteria-metalica", "ventanas-acusticas"],
   },
 ];
 
@@ -101,4 +100,27 @@ export const DIVISION_OPTIONS: string[] = [...DIVISIONS.map((division) => divisi
 export function divisionForSector(sectorSlug?: string): string | undefined {
   if (!sectorSlug) return undefined;
   return DIVISIONS.find((division) => division.sectorSlugs.includes(sectorSlug))?.name;
+}
+
+/**
+ * Reparte los servicios del panel en las cuatro divisiones, en el orden de `sectorSlugs`.
+ * Un servicio nuevo que aún no figure en ninguna división va a `others` (no se pierde,
+ * pero tampoco aparece como una división más): añádelo a la división que le toque.
+ */
+export function groupByDivision<T extends { slug: string }>(sectors: T[]): {
+  groups: { division: Division; sectors: T[] }[];
+  others: T[];
+} {
+  const bySlug = new Map(sectors.map((sector) => [sector.slug, sector]));
+  const used = new Set<string>();
+  const groups = DIVISIONS.map((division) => ({
+    division,
+    sectors: division.sectorSlugs.flatMap((slug) => {
+      const sector = bySlug.get(slug);
+      if (!sector) return [];
+      used.add(slug);
+      return [sector];
+    }),
+  }));
+  return { groups, others: sectors.filter((sector) => !used.has(sector.slug)) };
 }

@@ -39,7 +39,7 @@ export default function Process({
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-36">
             <p className="eyebrow eyebrow-light reveal-item">
-              {content?.procesoSubtitulo || `Nuestro proceso · ${fases.length} fases · 1 equipo`}
+              {content?.procesoSubtitulo || `Nuestro proceso · ${fases.length} etapas · 1 equipo`}
             </p>
             <h2 className="reveal-item display-title mt-6 text-5xl leading-[1.02] sm:text-6xl">
               {content?.procesoTitulo || "Nuestro proceso"}
@@ -53,7 +53,7 @@ export default function Process({
                 <Image
                   key={fase.id}
                   src={fase.imagen}
-                  alt={i === active ? `ALKO · ${content?.procesoFaseLabel || "Fase"} ${phaseNumber(fase, i)} · ${fase.title}` : ""}
+                  alt={i === active ? `ALKO · ${content?.procesoFaseLabel || "Etapa"} ${phaseNumber(fase, i)} · ${fase.title}` : ""}
                   fill
                   sizes="30vw"
                   className={`object-cover transition-opacity duration-500 ${i === active ? "opacity-90" : "opacity-0"}`}

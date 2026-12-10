@@ -14,11 +14,12 @@ import { sectorSlug } from "@/lib/content";
 import { metaDescription } from "@/lib/seo";
 import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/lib/i18n";
 import { localizeSector } from "@/lib/i18n/services-content";
-import { FASES_EN, SERVICE_PAGE_COPY } from "@/lib/i18n/service-page";
+import { SERVICE_PAGE_COPY } from "@/lib/i18n/service-page";
+import { HOME_COPY } from "@/lib/i18n/home";
+import { METHOD_STEPS } from "@/lib/divisions";
 import { localizeProject } from "@/lib/i18n/project-text";
 import {
   getFabricantes,
-  getFases,
   getHomeContent,
   getProjects,
   getSectorBySlug,
@@ -62,10 +63,9 @@ export async function serviceMetadata(slug: string, locale: Locale): Promise<Met
 export default async function ServiceDetailPage({ slug, locale }: { slug: string; locale: Locale }) {
   const t = SERVICE_PAGE_COPY[locale];
   const en = locale === "en";
-  const [rawSector, rawProjects, rawFases, fabricantes, settings, homeContent] = await Promise.all([
+  const [rawSector, rawProjects, fabricantes, settings, homeContent] = await Promise.all([
     getSectorBySlug(slug),
     getProjects(),
-    getFases(),
     getFabricantes(),
     getSettings(),
     getHomeContent(),
@@ -74,9 +74,15 @@ export default async function ServiceDetailPage({ slug, locale }: { slug: string
   if (!rawSector) return notFound();
 
   const sector = localizeSector(rawSector, locale);
-  // Los proyectos y las fases vienen del panel en castellano: en inglés, con sus textos traducidos.
+  // Los proyectos vienen del panel en castellano: en inglés, con sus textos traducidos.
   const projects = rawProjects.map((p) => localizeProject(p, locale));
-  const fases = en ? rawFases.map((f) => ({ ...f, ...FASES_EN[f.title] })) : rawFases;
+  // El método es el de la portada: las cinco etapas de METHOD_STEPS, en el idioma de la página.
+  const fases = METHOD_STEPS.map((step, i) => ({
+    id: `metodo-${step.num}`,
+    title: HOME_COPY[locale].method.steps[i]?.title || step.title,
+    texto: HOME_COPY[locale].method.steps[i]?.text || step.text,
+    imagen: step.image,
+  }));
   const name = sector.title;
   // Lo que se busca en Google («reformas de oficinas»): da forma al H1 y a los H2.
   const keyword = sector.keyword;
@@ -94,6 +100,10 @@ export default async function ServiceDetailPage({ slug, locale }: { slug: string
     sections.find((s) => s.items.length > 0 && /incluye/i.test(s.title)) ?? sections.find((s) => s.items.length > 0);
 
   const landing = sector.landing;
+  // Un titular del panel que cuente fases («6 fases, un solo equipo») contradiría las cinco etapas.
+  const processHeadline = /\d+\s*(fases|etapas|stages|phases)\b/i.test(landing?.processHeadline ?? "")
+    ? undefined
+    : landing?.processHeadline;
   const lead = landing?.lead || parsedLead || sector.descripcion;
   const commitments = landing?.commitments && landing.commitments.length > 0 ? landing.commitments : DEFAULT_COMMITMENTS;
   const includesItems =
@@ -473,7 +483,7 @@ export default async function ServiceDetailPage({ slug, locale }: { slug: string
               <p className="eyebrow">{t.process.eyebrow}</p>
               <h2 className="display-title mt-5 text-[2.3rem] leading-[1.03] sm:text-5xl">{t.process.title}</h2>
               <p className="mt-6 max-w-sm leading-relaxed text-mid">
-                {landing?.processHeadline?.replace(/\.+$/, "") || t.process.text(keyword)}: {t.process.textTail}
+                {processHeadline?.replace(/\.+$/, "") || t.process.text(keyword)}: {t.process.textTail}
               </p>
             </div>
             <ol className="col-span-12 grid grid-cols-1 gap-px overflow-hidden bg-ink/10 sm:grid-cols-3 lg:col-span-8">

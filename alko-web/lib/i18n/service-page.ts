@@ -72,6 +72,7 @@ export interface ServicePageCopy {
     description: string;
     caption: string;
     divisions: string;
+    specialities: string;
     contact: string;
     seeAll: string;
     indexLabel: string;
@@ -93,13 +94,13 @@ const es: ServicePageCopy = {
   jsonLdName: (Keyword) => `${Keyword} en Madrid`,
   defaults: {
     commitments: [
-      { title: "Presupuesto cerrado", text: "Por partidas y acordado antes de empezar." },
-      { title: "Plazo por escrito", text: "Con hitos de control durante toda la obra." },
+      { title: "Presupuesto detallado", text: "Por partidas, según el alcance definido y acordado antes de empezar." },
+      { title: "Planificación y seguimiento", text: "Calendario de obra con hitos de control durante toda la ejecución." },
       { title: "Un único equipo", text: "De proyecto a entrega, sin intermediarios." },
     ],
     problems: [
-      { avoid: "Presupuestos que crecen a mitad de obra", promise: "Precio cerrado por partidas, firmado antes de empezar" },
-      { avoid: "Plazos que nadie cumple", promise: "Calendario por escrito con hitos de control" },
+      { avoid: "Presupuestos que crecen a mitad de obra sin explicación", promise: "Presupuesto detallado según alcance definido y gestión de cambios por escrito" },
+      { avoid: "Plazos sin control ni seguimiento", promise: "Planificación y seguimiento con hitos de control" },
       { avoid: "Gremios descoordinados y llamadas a cinco personas", promise: "Un único jefe de obra como interlocutor" },
       { avoid: "Licencias y trámites que paralizan la obra", promise: "Tramitamos licencias, tasas e inspecciones por ti" },
     ],
@@ -109,8 +110,8 @@ const es: ServicePageCopy = {
         a: "Nos cuentas qué necesitas por formulario, por teléfono o por WhatsApp. Un arquitecto técnico analiza la viabilidad del encargo, visita el inmueble y emite una propuesta formal con mediciones detalladas.",
       },
       {
-        q: "¿Cómo se evita que haya sobrecostes?",
-        a: "Trabajamos a precio cerrado por contrato. Cada partida, material y mano de obra queda fijada antes del inicio. Cualquier modificación que pida la propiedad se presupuesta y se aprueba por escrito antes de ejecutarse.",
+        q: "¿Cómo se controla el coste de la obra?",
+        a: "Partimos de un presupuesto detallado según el alcance definido: cada partida, material y mano de obra queda descrita antes del inicio. Si la propiedad pide modificaciones o aparecen condiciones que no se podían conocer antes de abrir, aplicamos la gestión de cambios: se valoran y se aprueban por escrito antes de ejecutarse.",
       },
       {
         q: "¿Os encargáis de las licencias y los trámites en Madrid?",
@@ -162,7 +163,7 @@ const es: ServicePageCopy = {
         codigo: "05",
         titulo: "Dirección de obra diaria",
         metrica: "Supervisión a pie de obra",
-        resumen: "Un arquitecto técnico presente para asegurar la calidad de ejecución y el cumplimiento de hitos.",
+        resumen: "Un arquitecto técnico presente para supervisar la calidad de ejecución y hacer el seguimiento de los hitos.",
         puntos: ["Inspección de cada fase antes de cerrarla", "Coordinación de gremios"],
       },
       {
@@ -174,14 +175,14 @@ const es: ServicePageCopy = {
       },
     ],
     supportContent:
-      "Integramos bajo una sola dirección técnica el proyecto, el cálculo de instalaciones, las compras y la obra. Así evitamos las fricciones habituales entre proyectistas y constructoras, y el presupuesto pactado es el definitivo.",
+      "Integramos bajo una sola dirección técnica el proyecto, el cálculo de instalaciones, las compras y la obra. Así reducimos las fricciones habituales entre proyectistas y constructoras, y cualquier variación del presupuesto pasa por una gestión de cambios documentada.",
     ctaText:
       "Cuéntanos qué necesitas y el equipo técnico te responderá con una valoración del alcance, el plazo y el presupuesto.",
   },
   funnel: [
     { title: "Nos cuentas tu proyecto", text: "Por el formulario, por teléfono o por WhatsApp. Solo necesitamos lo esencial." },
     { title: "Visita y valoración técnica", text: "Un arquitecto técnico visita el inmueble, analiza la viabilidad y toma mediciones." },
-    { title: "Propuesta cerrada y obra", text: "Recibes un presupuesto por partidas y un plazo por escrito. Tú decides cuándo empezamos." },
+    { title: "Propuesta y obra", text: "Recibes un presupuesto detallado según el alcance definido y la planificación de la obra. Tú decides cuándo empezamos." },
   ],
   hero: {
     tagline: (name) => `${name} · Madrid`,
@@ -224,14 +225,14 @@ const es: ServicePageCopy = {
     eyebrow: "Cómo funciona",
     title: "Empezar es sencillo",
     text: (keyword) => `Así planificamos y ejecutamos ${keyword}`,
-    textTail: "un mismo equipo, con entregables y control en cada fase.",
-    phases: (count) => `Ver las ${count} fases de la obra`,
+    textTail: "un mismo equipo, con entregables y control en cada etapa.",
+    phases: (count) => `Ver las ${count} etapas del método`,
     method: "· Método ALKO",
-    phase: "Fase",
+    phase: "Etapa",
   },
   support: {
     eyebrow: "Nuestro compromiso por escrito",
-    title: (keyword) => `Tu obra de ${keyword}, sin sorpresas.`,
+    title: (keyword) => `Tu obra de ${keyword}, con planificación y seguimiento.`,
     cta: "Quiero mi valoración",
     whatsapp: "Escribir por WhatsApp",
   },
@@ -246,7 +247,7 @@ const es: ServicePageCopy = {
     meta: {
       title: "Servicios de reformas y construcción en Madrid | ALKO",
       description:
-        "Reformas integrales de pisos, oficinas y locales, viviendas unifamiliares, naves y carpintería en Madrid. Un único equipo y presupuesto cerrado por escrito.",
+        "Reformas integrales de pisos, oficinas y locales, viviendas unifamiliares, naves y carpintería en Madrid. Un único equipo y presupuesto detallado según alcance definido.",
     },
     breadcrumb: "Servicios",
     eyebrow: "Servicios",
@@ -254,14 +255,15 @@ const es: ServicePageCopy = {
     description: "Actuamos de forma transversal para reducir interfaces y garantizar la coherencia entre proyecto y obra.",
     caption: "Divisiones ALKO",
     divisions: "Divisiones",
+    specialities: "Especialidades",
     contact: "Interlocutor por obra",
-    seeAll: "Ver todas las divisiones",
-    indexLabel: "Índice",
-    indexTitle: "Pensado con propósito,\nconstruido para durar",
+    seeAll: "Ver las cuatro divisiones",
+    indexLabel: "Divisiones",
+    indexTitle: "Cuatro divisiones,\nun mismo criterio",
     indexIntro:
-      "Cada especialidad tiene su propio equipo técnico, con un mismo método de trabajo y un único interlocutor de principio a fin.",
-    cardsLabel: "Divisiones",
-    cardsTitle: "Elige tu división",
+      "ALKO trabaja en cuatro divisiones. Dentro de cada una, especialidades con su propio equipo técnico, un mismo método de trabajo y un único interlocutor de principio a fin.",
+    cardsLabel: "Especialidades",
+    cardsTitle: "Todas las especialidades",
     cardAlt: (name) => `${name} en Madrid`,
     seeService: "Ver servicio",
     source: "Formulario divisiones · /servicios",
@@ -276,13 +278,13 @@ const en: ServicePageCopy = {
   jsonLdName: (Keyword) => `${Keyword} in Madrid`,
   defaults: {
     commitments: [
-      { title: "Fixed price", text: "Itemised and agreed before work starts." },
-      { title: "Written schedule", text: "With control milestones throughout the build." },
+      { title: "Detailed quote", text: "Itemised, based on the defined scope and agreed before work starts." },
+      { title: "Planning and monitoring", text: "A build schedule with control milestones throughout the works." },
       { title: "One single team", text: "From design to handover, with no middlemen." },
     ],
     problems: [
-      { avoid: "Quotes that grow halfway through the build", promise: "Fixed, itemised price, signed before work starts" },
-      { avoid: "Deadlines nobody meets", promise: "Written schedule with control milestones" },
+      { avoid: "Quotes that grow halfway through the build with no explanation", promise: "A detailed quote based on the defined scope, and change management in writing" },
+      { avoid: "Deadlines with no control or follow-up", promise: "Planning and monitoring with control milestones" },
       { avoid: "Uncoordinated trades and calls to five different people", promise: "One site manager as your single point of contact" },
       { avoid: "Permits and paperwork that bring the build to a halt", promise: "We handle permits, fees and inspections for you" },
     ],
@@ -292,8 +294,8 @@ const en: ServicePageCopy = {
         a: "You tell us what you need using the form, by phone or on WhatsApp. A building surveyor assesses the feasibility of the brief, visits the property and issues a formal proposal with detailed measurements.",
       },
       {
-        q: "How are cost overruns avoided?",
-        a: "We work to a fixed price set by contract. Every work package, material and labour cost is agreed before work starts. Any change the owner requests is priced and approved in writing before it is carried out.",
+        q: "How is the cost of the build controlled?",
+        a: "We start from a detailed quote based on the defined scope: every work package, material and labour cost is described before work starts. If the owner requests changes, or conditions appear that could not be known before opening up, we apply change management: each change is priced and approved in writing before it is carried out.",
       },
       {
         q: "Do you handle permits and paperwork in Madrid?",
@@ -345,7 +347,7 @@ const en: ServicePageCopy = {
         codigo: "05",
         titulo: "Daily site management",
         metrica: "On-site supervision",
-        resumen: "A building surveyor on site to ensure build quality and that milestones are met.",
+        resumen: "A building surveyor on site to supervise build quality and monitor the milestones.",
         puntos: ["Each stage inspected before it is closed", "Coordination of trades"],
       },
       {
@@ -357,13 +359,13 @@ const en: ServicePageCopy = {
       },
     ],
     supportContent:
-      "We bring design, building services engineering, procurement and construction together under a single technical lead. This avoids the usual friction between designers and contractors, and the agreed price is the final price.",
+      "We bring design, building services engineering, procurement and construction together under a single technical lead. This reduces the usual friction between designers and contractors, and any change to the quote goes through documented change management.",
     ctaText: "Tell us what you need and the technical team will reply with an assessment of the scope, the schedule and the price.",
   },
   funnel: [
     { title: "Tell us about your project", text: "Using the form, by phone or on WhatsApp. We only need the essentials." },
     { title: "Visit and technical assessment", text: "A building surveyor visits the property, assesses feasibility and takes measurements." },
-    { title: "Fixed proposal and build", text: "You receive an itemised quote and a written schedule. You decide when we start." },
+    { title: "Proposal and build", text: "You receive a detailed quote based on the defined scope, and the build schedule. You decide when we start." },
   ],
   hero: {
     tagline: (name) => `${name} · Madrid`,
@@ -407,13 +409,13 @@ const en: ServicePageCopy = {
     title: "Getting started is easy",
     text: (keyword) => `This is how we plan and deliver ${keyword}`,
     textTail: "one team, with deliverables and control at every stage.",
-    phases: (count) => `See the ${count} stages of the build`,
+    phases: (count) => `See the ${count} stages of the method`,
     method: "· The ALKO method",
     phase: "Stage",
   },
   support: {
     eyebrow: "Our commitment in writing",
-    title: (keyword) => `Your ${keyword} project, with no surprises.`,
+    title: (keyword) => `Your ${keyword} project, planned and monitored.`,
     cta: "Get my assessment",
     whatsapp: "Message us on WhatsApp",
   },
@@ -428,7 +430,7 @@ const en: ServicePageCopy = {
     meta: {
       title: "Renovation and construction services in Madrid | ALKO",
       description:
-        "Full renovations of flats, offices and commercial premises, detached houses, industrial buildings and metalwork in Madrid. One team and a fixed price in writing.",
+        "Full renovations of flats, offices and commercial premises, detached houses, industrial buildings and metalwork in Madrid. One team and a detailed quote based on the defined scope.",
     },
     breadcrumb: "Services",
     eyebrow: "Services",
@@ -436,13 +438,15 @@ const en: ServicePageCopy = {
     description: "We work across disciplines to reduce hand-offs and keep design and construction consistent.",
     caption: "ALKO divisions",
     divisions: "Divisions",
+    specialities: "Specialities",
     contact: "Point of contact per project",
-    seeAll: "See all divisions",
-    indexLabel: "Index",
-    indexTitle: "Designed with purpose,\nbuilt to last",
-    indexIntro: "Each speciality has its own technical team, with the same way of working and a single point of contact from start to finish.",
-    cardsLabel: "Divisions",
-    cardsTitle: "Choose your division",
+    seeAll: "See the four divisions",
+    indexLabel: "Divisions",
+    indexTitle: "Four divisions,\none standard",
+    indexIntro:
+      "ALKO works in four divisions. Within each one, specialities with their own technical team, the same way of working and a single point of contact from start to finish.",
+    cardsLabel: "Specialities",
+    cardsTitle: "All specialities",
     cardAlt: (name) => `${name} in Madrid`,
     seeService: "See service",
     // Origen interno que llega al correo del equipo (en castellano; FinalContact añade « · EN»).
@@ -451,40 +455,3 @@ const en: ServicePageCopy = {
 };
 
 export const SERVICE_PAGE_COPY: Record<Locale, ServicePageCopy> = { es, en };
-
-/**
- * Fases del Método ALKO en inglés, por su título en castellano (vienen del panel o de DEFAULT_FASES).
- * Si una fase no está aquí, se muestra tal cual.
- */
-export const FASES_EN: Record<string, { title: string; texto: string }> = {
-  Construcción: {
-    title: "Construction",
-    texto:
-      "Civil works, technical masonry, structural reinforcement and millimetre-precise setting out. Our own team ensures construction accuracy and complete fidelity to the architectural design.",
-  },
-  Instalaciones: {
-    title: "Building services",
-    texto:
-      "Design and integration of concealed climate control (heat pumps and underfloor heating), advanced electrics, KNX home automation, plumbing and technical lighting to the highest energy-efficiency standards.",
-  },
-  Compras: {
-    title: "Procurement",
-    texto:
-      "Selection of and direct negotiation with manufacturers of fine materials: natural stone, solid wood, minimalist joinery and designer fittings, with full traceability and a fixed cost.",
-  },
-  Coordinación: {
-    title: "Coordination",
-    texto:
-      "Thorough synchronisation of specialist trades and technical control on site. A single point of contact coordinates every trade daily to eliminate downtime and mismatches.",
-  },
-  Control: {
-    title: "Quality control",
-    texto:
-      "Continuous checking of tolerances, watertightness tests, acoustic tests and thorough inspection of finishes to ensure the schedule and the agreed quality are strictly met.",
-  },
-  Entrega: {
-    title: "Handover",
-    texto:
-      "Final milestone with formal turnkey handover and a deep technical clean. We hand over the building log, system operating manuals, approved certificates and after-sales guarantee cover.",
-  },
-};

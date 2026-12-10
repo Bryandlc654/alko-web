@@ -1,3 +1,4 @@
+import { groupByDivision } from "@/lib/divisions";
 /**
  * Configuración global del sitio: identidad, navegación y mapa de rutas.
  *
@@ -14,7 +15,7 @@ export const SITE = {
   locale: "es_ES",
   title: "Reformas integrales y construcción en Madrid | ALKO",
   description:
-    "Reformas integrales de viviendas, oficinas y locales en Madrid. Un único equipo de proyecto a entrega, con presupuesto cerrado y plazo por escrito.",
+    "Reformas integrales de viviendas, oficinas y locales en Madrid. Un único equipo de proyecto a entrega, con presupuesto detallado según alcance definido, planificación y seguimiento.",
   keywords: [
     "reformas integrales Madrid",
     "empresa de reformas Madrid",
@@ -51,6 +52,16 @@ export interface NavItem {
   label: string;
   /** Submenú opcional (se despliega en la cabecera). */
   children?: NavLink[];
+  /** Submenú agrupado (Divisiones): cada grupo con su cabecera y sus enlaces. `children` lleva los mismos enlaces sin agrupar. */
+  groups?: NavGroup[];
+}
+
+export interface NavGroup {
+  /** Número de la división («01»). */
+  num: string;
+  label: string;
+  href: string;
+  children: NavLink[];
 }
 
 export interface NavLink {
@@ -126,20 +137,25 @@ export interface ServiceLink {
 }
 
 /**
- * Navegación principal con el desplegable de Divisiones construido a partir de los
- * servicios del CMS: uno nuevo aparece en el menú sin tocar el código.
+ * Navegación principal con el desplegable de Divisiones: las cuatro divisiones, cada una con
+ * sus especialidades (los servicios del CMS que le corresponden en lib/divisions.ts).
  */
 export function buildMainNav(services: ServiceLink[] = []): NavItem[] {
+  const link = (service: ServiceLink): NavLink => ({
+    href: `${ROUTES.sectors}/${service.slug}`,
+    label: service.title,
+    description: service.descripcion,
+  });
+  const { groups } = groupByDivision(services);
+  const navGroups: NavGroup[] = groups.map(({ division, sectors }) => ({
+    num: division.num,
+    label: division.name,
+    href: `${ROUTES.sectors}#${division.id}`,
+    children: sectors.map(link),
+  }));
   return MAIN_NAV.map((item) =>
     item.href === ROUTES.sectors && services.length > 0
-      ? {
-          ...item,
-          children: services.map((service) => ({
-            href: `${ROUTES.sectors}/${service.slug}`,
-            label: service.title,
-            description: service.descripcion,
-          })),
-        }
+      ? { ...item, groups: navGroups, children: navGroups.flatMap((group) => group.children) }
       : item,
   );
 }

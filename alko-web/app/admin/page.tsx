@@ -219,7 +219,7 @@ export default async function AdminDashboardPage() {
                     Página de Inicio (Editor en Vivo)
                   </h3>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    Edición visual de Hero, fotografías de portada, proyectos, proceso de 6 fases y especialidades.
+                    Edición visual de Hero, fotografías de portada, proyectos, proceso de 5 etapas y especialidades.
                   </p>
                 </div>
 
