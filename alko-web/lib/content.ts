@@ -1377,7 +1377,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   telefono: "+34 910 000 000",
   email: "info@alkoreformas.com",
   whatsapp: "+34 600 000 000",
-  direccion: "Calle Velázquez 12, 28001 Madrid",
+  direccion: "Calle de Velázquez, 27, 1.º izquierda, 28001 Madrid",
   horario: "8:30am - 5pm",
   linkedin: "",
   facebook: "https://www.facebook.com/alkoreformas/",

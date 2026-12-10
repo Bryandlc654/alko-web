@@ -4,6 +4,7 @@ import EditorialHeader from "@/components/editorial/EditorialHeader";
 import EditorialSection from "@/components/editorial/EditorialSection";
 import HtmlLang from "@/components/i18n/HtmlLang";
 import QuickContactForm from "@/components/ui/QuickContactForm";
+import { mapsUrl, postalAddress } from "@/lib/address";
 import { getDbContactoPageContent } from "@/lib/db/mysql";
 import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/lib/i18n";
 import { CONTACT_PAGE_COPY } from "@/lib/i18n/contact-page";
@@ -56,7 +57,7 @@ export default async function ContactPage({ locale }: { locale: Locale }) {
 
   const telHref = `tel:${settings.telefono.replace(/[^+\d]/g, "")}`;
   const whatsappHref = `https://wa.me/${settings.whatsapp.replace(/[^\d]/g, "")}`;
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.direccion)}`;
+  const mapsHref = mapsUrl(settings.direccion);
 
   // En castellano manda el panel (con el diccionario de respaldo); en inglés, el diccionario.
   const pick = (value: string | undefined, fallback: string) => (es && value) || fallback;
@@ -85,7 +86,6 @@ export default async function ContactPage({ locale }: { locale: Locale }) {
   ];
 
   // La página de contacto y la empresa con sus datos de contacto (los mismos que se ven).
-  const postalCode = settings.direccion?.match(/\b\d{5}\b/)?.[0];
   const phone = settings.telefono && !isPlaceholderPhone(settings.telefono) ? settings.telefono : undefined;
   const jsonLd = pageJsonLd({
     type: "ContactPage",
@@ -95,16 +95,7 @@ export default async function ContactPage({ locale }: { locale: Locale }) {
     organization: {
       ...(phone && { telephone: phone }),
       ...(settings.email && { email: settings.email }),
-      ...(settings.direccion && {
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: settings.direccion.split(",")[0].trim(),
-          ...(postalCode && { postalCode }),
-          addressLocality: "Madrid",
-          addressRegion: "Comunidad de Madrid",
-          addressCountry: "ES",
-        },
-      }),
+      ...(settings.direccion && { address: postalAddress(settings.direccion) }),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
