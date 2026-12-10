@@ -11,7 +11,7 @@ const es = {
   meta: {
     title: "Pide presupuesto para tu reforma en Madrid | Contacto ALKO",
     description:
-      "Cuéntanos tu reforma y un arquitecto técnico visitará la obra para darte un presupuesto cerrado por partidas y un plazo por escrito. Madrid y alrededores.",
+      "Cuéntanos tu reforma y un arquitecto técnico visitará la obra para darte un presupuesto detallado según el alcance definido y una planificación de la obra. Madrid y alrededores.",
   },
   breadcrumb: "Contacto",
   header: {
@@ -44,7 +44,7 @@ const es = {
     items: [
       { title: "Revisamos tu consulta", text: "El equipo técnico estudia el alcance y te contacta para concretar necesidades." },
       { title: "Visita técnica", text: "Vemos el espacio, tomamos medidas y detectamos condicionantes de obra e instalaciones." },
-      { title: "Propuesta cerrada", text: "Presupuesto por partidas, calidades definidas y calendario de ejecución." },
+      { title: "Propuesta técnica", text: "Presupuesto detallado según alcance definido, calidades definidas y planificación de la ejecución." },
     ],
   },
   office: {
@@ -63,7 +63,7 @@ const en: ContactPageCopy = {
   meta: {
     title: "Get a quote for your renovation in Madrid | Contact ALKO",
     description:
-      "Tell us about your renovation and a building engineer will visit the property to give you a fixed, itemised quote and a written schedule. Madrid area.",
+      "Tell us about your renovation and a building engineer will visit the property to give you a detailed quote based on the defined scope and a build schedule. Madrid area.",
   },
   breadcrumb: "Contact",
   header: {
@@ -96,7 +96,7 @@ const en: ContactPageCopy = {
     items: [
       { title: "We review your enquiry", text: "Our technical team studies the scope and gets back to you to pin down what you need." },
       { title: "Technical visit", text: "We see the space, take measurements and identify any constraints on the works and building services." },
-      { title: "Fixed proposal", text: "An itemised quote, specified finishes and a build schedule." },
+      { title: "Technical proposal", text: "A detailed quote based on the defined scope, specified finishes and a build schedule." },
     ],
   },
   office: {

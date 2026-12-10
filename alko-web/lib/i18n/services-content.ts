@@ -32,20 +32,20 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
   residencial: {
     keyword: "home renovations",
     content:
-      "<p>We support architects and owners from the foundations or the strip-out to the last detail of joinery and home automation. Space reconfiguration, structural reinforcement and restoration of protected features, with a dedicated building surveyor and a fixed price at every stage.</p>",
+      "<p>We support architects and owners from the foundations or the strip-out to the last detail of joinery and home automation. Space reconfiguration, structural reinforcement and restoration of protected features, with a dedicated building surveyor and a detailed quote for each stage, based on the defined scope.</p>",
     landing: {
       heroHeadline: "Residential",
       lead: "Detached houses, flats and penthouses: new builds and full renovations with exacting finishes and efficiency.",
       statsTitle: "Projects delivered",
       commitments: [
-        { title: "Fixed price", text: "Itemised and agreed before work starts" },
-        { title: "Written schedule", text: "With control milestones throughout the build" },
+        { title: "Detailed quote", text: "Itemised, based on the defined scope and agreed before work starts" },
+        { title: "Planning and monitoring", text: "A build schedule with control milestones throughout the works" },
         { title: "One single team", text: "From design to handover, with no middlemen" },
       ],
-      problemsHeadline: "A build with no surprises.",
+      problemsHeadline: "A planned and monitored build.",
       problems: [
         { avoid: "Uncoordinated trades", promise: "One single team coordinates the whole build" },
-        { avoid: "Cost overruns and delays", promise: "Price and schedule fixed in writing" },
+        { avoid: "Cost overruns and delays", promise: "Detailed quote based on the defined scope, planning and monitoring, and change management in writing" },
         { avoid: "Nobody takes responsibility for the whole", promise: "A technical lead on site" },
       ],
       includesHeadline: "Everything in one team.",
@@ -73,7 +73,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
           titulo: "Full permit management",
           metrica: "City Council · ECLU Madrid",
           resumen: "Complete technical processing of major and minor works permits and activity projects, without red-tape delays.",
-          puntos: ["Legal certainty guaranteed", "Direct contact with council officers"],
+          puntos: ["Legal certainty", "Direct contact with council officers"],
         },
         {
           codigo: "03",
@@ -93,7 +93,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
           codigo: "05",
           titulo: "Daily site supervision",
           metrica: "On-site supervision",
-          resumen: "A building surveyor on site at all times to guarantee installation quality and that milestones are met.",
+          resumen: "A building surveyor on site at all times to supervise installation quality and monitor the milestones.",
           puntos: ["Inspections before each stage is closed", "Strict coordination of specialist trades"],
         },
         {
@@ -104,7 +104,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
           puntos: ["Property maintenance manual", "Priority after-sales response"],
         },
       ],
-      processHeadline: "6 stages, one single team.",
+      processHeadline: "5 stages, one single team.",
       supportTitle: "Technical rigour at every stage",
       supportContent:
         "We closely supervise every work package with a building surveyor assigned to your project, ensuring compliance with regulations and the highest construction standards.",
@@ -131,7 +131,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
   retail: {
     keyword: "retail fit-outs",
     content:
-      "<p>Fast delivery of commercial projects with strict control of costs and opening dates. Full compliance with accessibility, safety and activity licence regulations in Madrid.</p>",
+      "<p>Fast delivery of commercial projects with planning and monitoring of costs and opening dates. Full compliance with accessibility, safety and activity licence regulations in Madrid.</p>",
   },
 
   hospitality: {
@@ -143,20 +143,20 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
   "viviendas-unifamiliares": {
     keyword: "detached house construction",
     content:
-      "<p>We deliver the complete detached house, from design and permit to turnkey handover: foundations, structure, efficient envelope, building services, interiors and outdoor areas. One technical team and a fixed price per stage.</p>",
+      "<p>We deliver the complete detached house, from design and permit to turnkey handover: foundations, structure, efficient envelope, building services, interiors and outdoor areas. One technical team and a detailed quote for each stage, based on the defined scope.</p>",
     landing: {
-      lead: "Design and construction of detached houses in Madrid: new builds, extensions and full refurbishments with one technical team, a fixed price and a phased schedule, from permit to handover.",
+      lead: "Design and construction of detached houses in Madrid: new builds, extensions and full refurbishments with one technical team, a detailed quote based on the defined scope and a phased schedule, from permit to handover.",
       supportContent:
         "We coordinate architecture, structure, building services and interiors as one project. The house is designed around how it will be lived in and what it will cost to run: a well-insulated envelope, heat pumps, solar panels and home automation built in from the start.",
       commitments: [
         { title: "Complete design", text: "Architecture, structure and services defined before work starts." },
-        { title: "Price per stage", text: "Itemised, fixed and certified as work progresses." },
+        { title: "Price per stage", text: "Itemised according to the defined scope and certified as work progresses." },
         { title: "Efficient home", text: "Envelope, heat pump and solar panels designed together." },
       ],
       problems: [
         {
           avoid: "Designs that reach the site without services or finishes defined.",
-          promise: "Complete detailed design with a fixed specification before the permit.",
+          promise: "Complete detailed design with a defined specification before the permit.",
         },
         {
           avoid: "Several contractors passing responsibility between them.",
@@ -222,8 +222,8 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
           a: "Yes. We extend, reinforce structures and refurbish complete houses, including improving the energy performance of the envelope and the building services.",
         },
         {
-          q: "Is the price fixed?",
-          a: "Yes. It is itemised on the detailed design and certified by stage. Any changes are priced and approved in writing before they are made.",
+          q: "How is the price set?",
+          a: "It is itemised on the detailed design, according to the defined scope, and certified by stage. Where needed, changes go through change management: they are priced and approved in writing before they are made.",
         },
       ],
     },
@@ -239,7 +239,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
         "We start from the activity that will take place: flows of goods, machinery, staff and regulations. From there we define the layout, the building services and the fire safety measures, and we obtain the licence so the building can open on the planned date.",
       commitments: [
         { title: "Licence included", text: "Activity project and processing with the council." },
-        { title: "Opening date", text: "Fixed schedule aligned with the start of operations." },
+        { title: "Opening date", text: "Planning and monitoring aligned with the start of operations." },
         { title: "Phased works", text: "Without stopping operations if the building is already in use." },
       ],
       problems: [
@@ -325,7 +325,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
     landing: {
       lead: "Commercial premises restoration in Madrid: we bring old, closed or run-down ground-floor premises back to life with structural reinforcement, damp treatment, new building services, façade work and code compliance, ready for a new activity.",
       supportContent:
-        "Old premises almost always hide surprises: damaged floors, damp, non-compliant installations or a protected façade. We start with a technical survey of the real condition so the quote reflects what actually needs doing and there are no surprises halfway through the works.",
+        "Old premises almost always hide surprises: damaged floors, damp, non-compliant installations or a protected façade. We start with a technical survey of the real condition so the quote reflects what actually needs doing, and anything that appears once the works are opened up goes through change management.",
       commitments: [
         { title: "Survey first", text: "Technical inspection of the condition before quoting." },
         { title: "Up-to-date compliance", text: "Accessibility, fire safety and activity licence." },
@@ -334,7 +334,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
       problems: [
         {
           avoid: "Quotes that soar once floors and ceilings are opened up.",
-          promise: "Survey with test openings and a structural review before the price is fixed.",
+          promise: "Survey with test openings and a structural review before the quote is drawn up.",
         },
         {
           avoid: "Damp that comes back a few months later.",
@@ -401,7 +401,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
         },
         {
           q: "How long does it take to restore commercial premises?",
-          a: "It depends on the condition and the floor area. After the survey we provide a phased schedule with a fixed timeline.",
+          a: "It depends on the condition and the floor area. After the survey we provide a phased schedule and monitor it throughout the works.",
         },
       ],
     },
@@ -701,7 +701,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
         },
         {
           avoid: "Arriving in Madrid to find the house unfinished.",
-          promise: "Fixed schedule for purchase, works and handover, with online tracking of every milestone.",
+          promise: "Planning of purchase, works and handover, with online tracking of every milestone.",
         },
       ],
       includesSubtitle: "What the concierge service includes",
@@ -761,7 +761,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
         },
         {
           q: "How long is it from the search to moving in?",
-          a: "It depends on the market and on the work the home needs. After the purchase we provide a fixed renovation schedule with the handover date.",
+          a: "It depends on the market and on the work the home needs. After the purchase we provide the renovation schedule with an expected handover date, and monitor it.",
         },
       ],
     },
@@ -781,7 +781,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
       commitments: [
         { title: "Viability before signing", text: "We check permitted use, licence and works before the contract." },
         { title: "Licence included", text: "Activity project and opening licence handled by us." },
-        { title: "Opening date", text: "Fixed schedule for works and set-up." },
+        { title: "Opening date", text: "Planning and monitoring of works and set-up." },
       ],
       problems: [
         {
@@ -794,7 +794,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
         },
         {
           avoid: "Opening delays caused by badly planned licences and works.",
-          promise: "Licence, works and set-up planned in parallel with a fixed opening date.",
+          promise: "Licence, works and set-up planned in parallel, monitored up to the expected opening date.",
         },
       ],
       includesSubtitle: "What setting up your office includes",
@@ -828,7 +828,7 @@ export const SERVICE_CONTENT_EN: Record<string, ServiceContentEn> = {
           titulo: "Turnkey set-up",
           metrica: "Design · Works · Equipment",
           resumen: "Workplace design, works, building services, furniture and technology.",
-          puntos: ["The company's corporate standards", "Fixed opening date"],
+          puntos: ["The company's corporate standards", "Expected opening date and monitoring"],
         },
         {
           codigo: "04",

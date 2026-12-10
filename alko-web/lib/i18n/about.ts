@@ -96,12 +96,12 @@ const en: AboutCopy = {
     introCol1:
       "We coordinate design, procurement, building services and finishes under one technical management team, so every decision is taken with the whole project in view.",
     introCol2:
-      "Full renovations, new builds and fit-outs of homes, offices and commercial spaces, with no middlemen and no surprises.",
+      "Full renovations, new builds and fit-outs of homes, offices and commercial spaces, with no middlemen and with planning and monitoring at every stage.",
     cifras: {
       "Construyendo y reformando en Madrid": "Building and renovating in Madrid",
       "Interlocutor para todo el proyecto": "Point of contact for the whole project",
-      "Servicios y sectores especializados": "Specialist services and sectors",
-      "Fases de control por obra": "Control stages per project",
+      "Divisiones especializadas": "Specialist divisions",
+      "Etapas del método ALKO": "Stages of the ALKO method",
     },
     pilaresTag: "How we work",
     pilaresTitulo: "Three disciplines, one management team.",
@@ -131,7 +131,7 @@ const en: AboutCopy = {
     metodoCol1:
       "We work as one team, not as separate departments. Before work starts we set the sequence, the schedule and the critical purchases so each trade comes in at exactly the right time.",
     metodoCol2:
-      "That coordination cuts hand-offs, speeds up decisions and keeps the project technically consistent. The result is a predictable build, with no surprises on time or cost.",
+      "That coordination cuts hand-offs, speeds up decisions and keeps the project technically consistent. The result is a planned and monitored build, with a detailed quote based on the defined scope and change management where needed.",
     procesoTitulo: "Our process",
     procesoSubtitulo: (fases: number) => `Our process · ${fases} stages · 1 team`,
     procesoColText:
@@ -151,7 +151,7 @@ const en: AboutCopy = {
       },
       {
         titulo: "Predictable costs",
-        texto: "Work packages defined from the quote and purchases made in advance to reduce surprises.",
+        texto: "Work packages defined from the quote and purchases made in advance to reduce unforeseen issues.",
       },
       {
         titulo: "Verified quality",
