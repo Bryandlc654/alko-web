@@ -199,7 +199,7 @@ export const DEFAULT_SECTORS: Sector[] = [
     descripcion: "Viviendas unifamiliares, pisos y áticos: obra nueva y reformas integrales con máxima exigencia en acabados y eficiencia.",
     imagen: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/fotografia_reforma_rm_dsc7012-1793470017765.webp",
     enlace: "/servicios/residencial",
-    content: "<p>Acompañamos a arquitectos y propietarios desde la cimentación o la demolición hasta el último detalle de carpintería y domótica. Redistribución espacial, refuerzo estructural y restauración de elementos protegidos, con un arquitecto técnico asignado y un presupuesto cerrado en cada fase.</p>",
+    content: "<p>Acompañamos a arquitectos y propietarios desde la cimentación o la demolición hasta el último detalle de carpintería y domótica. Redistribución espacial, refuerzo estructural y restauración de elementos protegidos, con un arquitecto técnico asignado y un presupuesto detallado en cada fase según el alcance definido.</p>",
     landing: {
       supportImage: "/manifiesto-comedor.jpg",
       includesImage: "/residencial-equipo.jpg",
@@ -212,10 +212,10 @@ export const DEFAULT_SECTORS: Sector[] = [
     slug: "retail",
     numero: "03",
     title: "Retail",
-    descripcion: "Locales comerciales, boutiques y showrooms donde la imagen de marca y los plazos de apertura son innegociables.",
+    descripcion: "Locales comerciales, boutiques y showrooms donde la imagen de marca y los plazos de apertura marcan cada decisión.",
     imagen: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/retail-boutique-tonos-calidos-1795126297455.webp",
     enlace: "/servicios/retail",
-    content: "<p>Ejecución ágil de proyectos comerciales con estricto control de costes y plazos de apertura al público. Cumplimiento exhaustivo de normativas de accesibilidad, seguridad y licencias de actividad en Madrid.</p>",
+    content: "<p>Ejecución ágil de proyectos comerciales con planificación y seguimiento de costes y plazos de apertura al público. Cumplimiento exhaustivo de normativas de accesibilidad, seguridad y licencias de actividad en Madrid.</p>",
     landing: {
       // Fondo del bloque «Nuestro compromiso por escrito»: proyecto, planos y muestras.
       supportImage: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/retail-proyecto-planos-muestras-1795126297455.webp",
@@ -246,9 +246,9 @@ export const DEFAULT_SECTORS: Sector[] = [
     descripcion: "Proyecto y obra de viviendas unifamiliares completas: obra nueva, ampliaciones y rehabilitaciones integrales con un único responsable.",
     imagen: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/el-boalo-fachada-piedra-1793940292730.webp",
     enlace: "/servicios/viviendas-unifamiliares",
-    content: "<p>Desarrollamos la vivienda unifamiliar completa, del proyecto y la licencia a la entrega llave en mano: cimentación, estructura, envolvente eficiente, instalaciones, interiorismo y exteriores. Un único equipo técnico y un presupuesto cerrado por fases.</p>",
+    content: "<p>Desarrollamos la vivienda unifamiliar completa, del proyecto y la licencia a la entrega llave en mano: cimentación, estructura, envolvente eficiente, instalaciones, interiorismo y exteriores. Un único equipo técnico y un presupuesto detallado por fases según el alcance definido.</p>",
     landing: {
-      "lead": "Proyecto y obra de viviendas unifamiliares en Madrid: obra nueva, ampliaciones y rehabilitaciones integrales con un único equipo técnico, presupuesto cerrado y calendario por fases, desde la licencia hasta la entrega.",
+      "lead": "Proyecto y obra de viviendas unifamiliares en Madrid: obra nueva, ampliaciones y rehabilitaciones integrales con un único equipo técnico, presupuesto detallado según alcance definido y calendario por fases, desde la licencia hasta la entrega.",
       "supportContent": "Coordinamos arquitectura, estructura, instalaciones e interiorismo como un solo proyecto. La casa se diseña pensando en cómo se va a vivir y en lo que costará mantenerla: envolvente bien aislada, aerotermia, fotovoltaica y domótica integradas desde el principio.",
       "commitments": [
         {
@@ -257,7 +257,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "title": "Presupuesto por fases",
-          "text": "Cerrado por partidas y certificado según avance."
+          "text": "Detallado por partidas según el alcance definido y certificado según avance."
         },
         {
           "title": "Casa eficiente",
@@ -267,7 +267,7 @@ export const DEFAULT_SECTORS: Sector[] = [
       "problems": [
         {
           "avoid": "Proyectos que llegan a obra sin definir instalaciones ni acabados.",
-          "promise": "Proyecto ejecutivo completo con memoria de calidades cerrada antes de la licencia."
+          "promise": "Proyecto ejecutivo completo con memoria de calidades definida antes de la licencia."
         },
         {
           "avoid": "Varios contratistas que se pasan la responsabilidad entre ellos.",
@@ -345,8 +345,8 @@ export const DEFAULT_SECTORS: Sector[] = [
           "a": "Sí. Ampliamos, reforzamos estructuras y rehabilitamos viviendas completas, incluida la mejora energética de la envolvente y las instalaciones."
         },
         {
-          "q": "¿El presupuesto es cerrado?",
-          "a": "Sí. Se cierra por partidas sobre el proyecto de ejecución y se certifica por fases. Los cambios se valoran y se aprueban por escrito antes de hacerlos."
+          "q": "¿Cómo se fija el presupuesto?",
+          "a": "Se detalla por partidas sobre el proyecto de ejecución, según el alcance definido, y se certifica por fases. Cuando corresponde, los cambios pasan por la gestión de cambios: se valoran y se aprueban por escrito antes de hacerlos."
         }
       ]
     },
@@ -372,7 +372,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "title": "Plazo de apertura",
-          "text": "Calendario cerrado ajustado a la puesta en marcha."
+          "text": "Planificación y seguimiento ajustados a la puesta en marcha."
         },
         {
           "title": "Obra por fases",
@@ -479,7 +479,7 @@ export const DEFAULT_SECTORS: Sector[] = [
       supportImage: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/local-boveda-ladrillo-1794027647011.webp",
       includesImage: "https://raw.githubusercontent.com/Bryandlc654/alko-web/media/uploads/local-ladrillo-ventanal-1794027649440.webp",
       "lead": "Restauración de locales en Madrid: recuperamos bajos comerciales antiguos, cerrados o deteriorados con refuerzo estructural, tratamiento de humedades, instalaciones nuevas, fachada y adaptación a la normativa, listos para una nueva actividad.",
-      "supportContent": "Un local antiguo esconde casi siempre sorpresas: forjados dañados, humedades, instalaciones fuera de norma o una fachada protegida. Empezamos con un diagnóstico técnico del estado real para que el presupuesto refleje lo que hay que hacer y no aparezcan sorpresas a mitad de obra.",
+      "supportContent": "Un local antiguo esconde casi siempre sorpresas: forjados dañados, humedades, instalaciones fuera de norma o una fachada protegida. Empezamos con un diagnóstico técnico del estado real para que el presupuesto refleje lo que hay que hacer, y lo que aparezca al abrir se trate con gestión de cambios.",
       "commitments": [
         {
           "title": "Diagnóstico previo",
@@ -576,7 +576,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "q": "¿Cuánto tarda la restauración de un local?",
-          "a": "Depende del estado y la superficie. Tras el diagnóstico entregamos un calendario por fases con el plazo cerrado."
+          "a": "Depende del estado y la superficie. Tras el diagnóstico entregamos un calendario por fases y hacemos su seguimiento durante la obra."
         }
       ]
     },
@@ -968,7 +968,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "avoid": "Llegar a Madrid y encontrar la casa sin terminar.",
-          "promise": "Calendario cerrado de compra, obra y entrega, con seguimiento online de cada hito."
+          "promise": "Planificación de compra, obra y entrega, con seguimiento online de cada hito."
         }
       ],
       "includesSubtitle": "Qué incluye el servicio de concierge",
@@ -1040,7 +1040,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "q": "¿Cuánto tiempo pasa desde la búsqueda hasta entrar a vivir?",
-          "a": "Depende del mercado y de la obra que necesite la vivienda. Tras la compra entregamos un calendario cerrado de reforma con la fecha de entrega."
+          "a": "Depende del mercado y de la obra que necesite la vivienda. Tras la compra entregamos la planificación de la reforma con una fecha de entrega prevista y hacemos su seguimiento."
         }
       ]
     },
@@ -1073,7 +1073,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "title": "Fecha de apertura",
-          "text": "Calendario cerrado de obra e implantación."
+          "text": "Planificación y seguimiento de obra e implantación."
         }
       ],
       "problems": [
@@ -1087,7 +1087,7 @@ export const DEFAULT_SECTORS: Sector[] = [
         },
         {
           "avoid": "Retrasos en la apertura por licencias y obras mal planificadas.",
-          "promise": "Licencia, obra e implantación planificadas en paralelo con una fecha de apertura cerrada."
+          "promise": "Licencia, obra e implantación planificadas en paralelo, con seguimiento hasta la fecha de apertura prevista."
         }
       ],
       "includesSubtitle": "Qué incluye la implantación de su sede",
@@ -1129,7 +1129,7 @@ export const DEFAULT_SECTORS: Sector[] = [
           "resumen": "Diseño del espacio de trabajo, obra, instalaciones, mobiliario y tecnología.",
           "puntos": [
             "Estándares corporativos de la empresa",
-            "Fecha de apertura cerrada"
+            "Fecha de apertura prevista y seguimiento"
           ]
         },
         {
@@ -1218,7 +1218,7 @@ export const DEFAULT_FASES: Fase[] = [
     id: "f-3",
     tag: "(03)",
     title: "Compras",
-    texto: "Selección y negociación directa con fabricantes de materiales nobles: piedra natural, maderas macizas, carpinterías minimalistas y mecanismos de autor, garantizando trazabilidad y coste cerrado.",
+    texto: "Selección y negociación directa con fabricantes de materiales nobles: piedra natural, maderas macizas, carpinterías minimalistas y mecanismos de autor, con trazabilidad y presupuesto detallado según alcance definido.",
     imagen: "/proceso-compras.jpg",
   },
   {
@@ -1232,7 +1232,7 @@ export const DEFAULT_FASES: Fase[] = [
     id: "f-5",
     tag: "(05)",
     title: "Control",
-    texto: "Auditoría continua de tolerancias, pruebas de estanqueidad, ensayos acústicos y verificación exhaustiva de acabados para asegurar el cumplimiento estricto del cronograma y las calidades pactadas.",
+    texto: "Auditoría continua de tolerancias, pruebas de estanqueidad, ensayos acústicos y verificación exhaustiva de acabados para hacer el seguimiento del cronograma y de las calidades pactadas.",
     imagen: "/proceso-control.jpg",
   },
   {
@@ -1407,7 +1407,7 @@ export const DEFAULT_HOME_CONTENT: HomeContent = {
   proyectosCtaTexto: "DESCUBRIR PROYECTOS",
 
   procesoTitulo: "Nuestro proceso",
-  procesoSubtitulo: "SECUENCIA DE COORDINACIÓN INTEGRAL · 6 FASES · 1 EQUIPO",
+  procesoSubtitulo: "SECUENCIA DE COORDINACIÓN INTEGRAL · 5 ETAPAS · 1 EQUIPO",
   procesoColHeading: "Una única dirección para todo el proyecto",
   procesoColText: "Un único equipo coordina construcción, instalaciones, compras y gestión técnica para mantener el proyecto bajo control.",
   fases: DEFAULT_FASES,
@@ -1434,14 +1434,14 @@ export const DEFAULT_HOME_CONTENT: HomeContent = {
   articulosCtaTexto: "Ver todo",
 
   contactoTitulo: "Hablemos de tu\npróximo proyecto.",
-  contactoDescripcion: "Una única interlocución para coordinar arquitectura, compras, instalaciones y obra completa. Sin intermediarios ni imprevistos.",
+  contactoDescripcion: "Una única interlocución para coordinar arquitectura, compras, instalaciones y obra completa. Sin intermediarios, con planificación y seguimiento.",
   contactoBgImagen: "/cta-bg.jpg",
 };
 
 export const DEFAULT_PROJECTS_PAGE_CONTENT: import('./types').ProjectsPageContent = {
   headerBadge: "PROYECTOS",
   headerTitulo: "Obra hecha,\nobra entregada.",
-  headerDescripcion: "Una selección de obras donde la planificación, la coordinación y la ejecución garantizan los objetivos de plazo y calidad.",
+  headerDescripcion: "Una selección de obras donde la planificación, la coordinación y la ejecución se controlan con planificación y seguimiento de plazo y calidad.",
   headerBgImage: "/start-research-1.jpg",
   portfolioTag: "PORTFOLIO",
   portfolioTitulo: "Obras seleccionadas",
@@ -1457,13 +1457,13 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
   introTitulo: "Un criterio único para cada obra.",
   introLead: "Construimos y reformamos espacios en los que querrías vivir y trabajar, con un único responsable desde la primera visita hasta la entrega.",
   introCol1: "Coordinamos proyecto, compras, instalaciones y acabados bajo una misma dirección técnica. Así cada decisión se toma con toda la obra a la vista.",
-  introCol2: "Reformas integrales, obra nueva y adecuaciones de viviendas, oficinas y espacios comerciales, sin intermediarios ni imprevistos.",
+  introCol2: "Reformas integrales, obra nueva y adecuaciones de viviendas, oficinas y espacios comerciales, sin intermediarios y con planificación y seguimiento en cada etapa.",
 
   cifras: [
     { valor: "1996", etiqueta: "Construyendo y reformando en Madrid" },
     { valor: "1", etiqueta: "Interlocutor para todo el proyecto" },
-    { valor: "7", etiqueta: "Servicios y sectores especializados" },
-    { valor: "6", etiqueta: "Fases de control por obra" },
+    { valor: "4", etiqueta: "Divisiones especializadas" },
+    { valor: "5", etiqueta: "Etapas del método ALKO" },
   ],
 
   pilaresTag: "Cómo trabajamos",
@@ -1494,7 +1494,7 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
   metodoTitulo: "Una dirección, muchas manos.",
   metodoLead: "Coordinar antes que ejecutar: un único equipo mantiene construcción, instalaciones, compras y gestión técnica bajo control de principio a fin.",
   metodoCol1: "Trabajamos como un solo equipo, no como departamentos aislados. Antes de empezar la obra definimos la secuencia, el calendario y las compras críticas para que cada oficio entre en el momento exacto.",
-  metodoCol2: "Esa coordinación reduce interfaces, acelera decisiones y mantiene la coherencia técnica del proyecto. El resultado es una ejecución previsible, sin sorpresas de plazo ni de coste.",
+  metodoCol2: "Esa coordinación reduce interfaces, acelera decisiones y mantiene la coherencia técnica del proyecto. El resultado es una obra con planificación y seguimiento, presupuesto detallado según alcance definido y gestión de cambios cuando corresponda.",
   metodoImagen: "/nosotros-metodo.jpg",
 
   valoresTag: "Valores",
@@ -1514,7 +1514,7 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
     {
       numero: "03",
       titulo: "Costes previsibles",
-      texto: "Partidas definidas desde el presupuesto y compras anticipadas para reducir imprevistos.",
+      texto: "Partidas definidas desde el presupuesto y compras anticipadas para reducir incidencias.",
     },
     {
       numero: "04",
@@ -1531,7 +1531,7 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
   enlaceEmpleoImagen: "/equipo-pasillo.jpg",
 
   procesoTitulo: "Nuestro proceso",
-  procesoSubtitulo: "SECUENCIA DE COORDINACIÓN INTEGRAL · 6 FASES · 1 EQUIPO",
+  procesoSubtitulo: "SECUENCIA DE COORDINACIÓN INTEGRAL · 5 ETAPAS · 1 EQUIPO",
   procesoColHeading: "Una única dirección para todo el proyecto",
   procesoColText: "Un único equipo coordina construcción, instalaciones, compras y gestión técnica para mantener el proyecto bajo control.",
   fases: DEFAULT_FASES,
@@ -1540,7 +1540,7 @@ export const DEFAULT_NOSOTROS_PAGE_CONTENT: import('./types').NosotrosPageConten
 export const DEFAULT_CONTACTO_PAGE_CONTENT: import('./types').ContactoPageContent = {
   headerBadge: "CONTACTO",
   headerTitulo: "Hablemos de tu\npróximo proyecto.",
-  headerDescripcion: "Cuéntanos tus necesidades y te proponemos un planteamiento técnico claro, con plazos definidos y sin sorpresas.",
+  headerDescripcion: "Cuéntanos tus necesidades y te proponemos un planteamiento técnico claro, con presupuesto detallado según alcance definido y planificación de la obra.",
   headerBgImage: "/cta-bg.jpg",
 
   canalesTag: "ALKO MADRID",
@@ -1562,8 +1562,8 @@ export const DEFAULT_CONTACTO_PAGE_CONTENT: import('./types').ContactoPageConten
       text: "Vemos el espacio, tomamos medidas y detectamos condicionantes de obra e instalaciones.",
     },
     {
-      title: "Propuesta cerrada",
-      text: "Presupuesto por partidas, calidades definidas y calendario de ejecución.",
+      title: "Propuesta técnica",
+      text: "Presupuesto detallado según alcance definido, calidades definidas y planificación de la ejecución.",
     },
   ],
 
@@ -1692,7 +1692,7 @@ export const DEFAULT_EMPLEO_PAGE_CONTENT: import('./types').EmpleoPageContent = 
 
 export const DEFAULT_OFICINAS_METRICAS: import('./types').OficinasMetrica[] = [
   { valor: "0 días", label: "de interrupción en la actividad de la empresa" },
-  { valor: "100%", label: "cumplimiento de cronogramas cerrados" },
+  { valor: "Semanal", label: "seguimiento del cronograma de obra" },
   { valor: "1", label: "único interlocutor técnico para compras, diseño y obra" },
   { valor: "+15.000 m²", label: "de superficie de trabajo ejecutada en Madrid" },
 ];
@@ -1770,7 +1770,7 @@ export const DEFAULT_OFICINAS_PAGE_CONTENT: import('./types').OficinasPageConten
   headerBgImage: "/sector-oficinas.jpg",
 
   metricasTag: "GARANTÍAS CONTRACTUALES",
-  metricasTitulo: "Cifras que garantizan la viabilidad de la intervención",
+  metricasTitulo: "Cifras que respaldan la viabilidad de la intervención",
   metricasDescripcion: "Asumimos penalizaciones por retraso en contrato. Cuando nos comprometemos con una fecha de entrega, la operativa de tu empresa no se detiene.",
   metricas: DEFAULT_OFICINAS_METRICAS,
 
@@ -1781,7 +1781,7 @@ export const DEFAULT_OFICINAS_PAGE_CONTENT: import('./types').OficinasPageConten
 
   metodologiaTag: "CRONOGRAMA DE EJECUCIÓN",
   metodologiaTitulo: "Cómo ejecutamos tu reforma de oficinas",
-  metodologiaSubtitulo: "Metodología secuencial para cumplir plazos sin sorpresas de presupuesto.",
+  metodologiaSubtitulo: "Metodología secuencial con planificación y seguimiento, y gestión de cambios cuando corresponda.",
   metodologia: DEFAULT_OFICINAS_METODOLOGIA,
 };
 

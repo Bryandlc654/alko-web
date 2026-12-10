@@ -8,7 +8,7 @@ import HtmlLang from "@/components/i18n/HtmlLang";
 import FinalContact from "@/components/sections/FinalContact";
 import Materials from "@/components/sections/Materials";
 import Process from "@/components/sections/Process";
-import { METHOD_STEPS } from "@/lib/divisions";
+import { DIVISIONS, METHOD_STEPS } from "@/lib/divisions";
 import { LOCALE_META, languageAlternates, localizedPath, type Locale } from "@/lib/i18n";
 import { ABOUT_COPY } from "@/lib/i18n/about";
 import { HOME_COPY } from "@/lib/i18n/home";
@@ -46,6 +46,9 @@ export function aboutMetadata(locale: Locale): Metadata {
  * Página del estudio, compartida por /nosotros y /en/about. En castellano, los textos del
  * panel; en inglés, los del diccionario (lib/i18n/about.ts) con las fotos del panel.
  */
+const METHOD_FIGURE_LABEL = "Etapas del método ALKO";
+const DIVISIONS_FIGURE_LABEL = "Divisiones especializadas";
+
 export default async function AboutPage({ locale }: { locale: Locale }) {
   const t = ABOUT_COPY[locale];
   const [settings, projects, sectors, fabricantes, panel] = await Promise.all([
@@ -64,10 +67,17 @@ export default async function AboutPage({ locale }: { locale: Locale }) {
       : [
           { valor: "1996", etiqueta: "Construyendo y reformando en Madrid" },
           { valor: "1", etiqueta: "Interlocutor para todo el proyecto" },
-          sectors.length > 0 && { valor: String(sectors.length), etiqueta: "Servicios y sectores especializados" },
-          METHOD_STEPS.length > 0 && { valor: String(METHOD_STEPS.length), etiqueta: "Fases de control por obra" },
+          { valor: String(DIVISIONS.length), etiqueta: DIVISIONS_FIGURE_LABEL },
+          METHOD_STEPS.length > 0 && { valor: String(METHOD_STEPS.length), etiqueta: METHOD_FIGURE_LABEL },
         ].filter(Boolean)
   ) as { valor: string; etiqueta: string }[];
+  // Las cifras de estructura salen del código, aunque el panel guarde otras: cuatro divisiones (no
+  // «7 · Servicios y sectores») y las cinco etapas del método (no «6 · Fases de control por obra»).
+  for (const [i, cifra] of baseCifras.entries()) {
+    if (/fase|etapa/i.test(cifra.etiqueta)) baseCifras[i] = { valor: String(METHOD_STEPS.length), etiqueta: METHOD_FIGURE_LABEL };
+    else if (/servicio|sector|divisi|especialidad/i.test(cifra.etiqueta))
+      baseCifras[i] = { valor: String(DIVISIONS.length), etiqueta: DIVISIONS_FIGURE_LABEL };
+  }
   const cifras = en
     ? baseCifras.flatMap((c) => (en.cifras[c.etiqueta] ? [{ valor: c.valor, etiqueta: en.cifras[c.etiqueta] }] : []))
     : baseCifras;

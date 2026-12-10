@@ -11,6 +11,7 @@ import {
   TRANSPARENT_HEADER_ROUTES,
   isSolidHeaderRoute,
   type NavItem,
+  type NavLink,
   type ServiceLink,
 } from "@/lib/site";
 import type { SiteSettings } from "@/lib/types";
@@ -26,11 +27,8 @@ type NavCopy = LayoutCopy["nav"];
  * muestran tal cual.
  */
 function localizeNav(items: NavItem[], locale: Locale, t: NavCopy): NavItem[] {
-  return items.map((item) => ({
-    ...item,
-    href: localizedPath(item.href, locale),
-    label: t.items[item.href] ?? item.label,
-    children: item.children?.map((child) => {
+  return items.map((item) => {
+    const localizeChild = (child: NavLink): NavLink => {
       // Servicios: vienen del panel en castellano; en inglés, sus textos de lib/i18n/services.
       const service = locale === "en" && item.href === ROUTES.sectors ? SERVICES_EN[child.href.split("/").pop() ?? ""] : undefined;
       return {
@@ -39,8 +37,19 @@ function localizeNav(items: NavItem[], locale: Locale, t: NavCopy): NavItem[] {
         ...(service && { label: service.title, description: service.description }),
         href: localizedPath(child.href, locale),
       };
-    }),
-  }));
+    };
+    return {
+      ...item,
+      href: localizedPath(item.href, locale),
+      label: t.items[item.href] ?? item.label,
+      children: item.children?.map(localizeChild),
+      groups: item.groups?.map((group) => ({
+        ...group,
+        href: localizedPath(group.href, locale),
+        children: group.children.map(localizeChild),
+      })),
+    };
+  });
 }
 
 /** Selector de idioma: enlaza a la misma página en el otro idioma (o a su portada si no está traducida). */
@@ -279,6 +288,37 @@ function MegaMenu({
               </Link>
             </div>
           )}
+          {item.groups ? (
+            <div className="grid flex-1 grid-cols-4 content-start">
+              {item.groups.map((group, g) => (
+                <div key={group.href} className={`flex flex-col p-6 xl:p-7 ${g > 0 ? "border-l border-line" : ""}`}>
+                  <Link href={group.href} className="group/div flex items-baseline gap-3 border-b border-line pb-4">
+                    <span className="text-[10px] tracking-[0.18em] text-bronze">{group.num}</span>
+                    <span className="display-title text-[19px] leading-tight text-ink transition-colors group-hover/div:text-bronze">
+                      {group.label}
+                    </span>
+                  </Link>
+                  <ul className="mt-3 space-y-0.5">
+                    {group.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          className={`group/item flex items-start justify-between gap-3 py-1.5 text-[13px] leading-snug transition-colors hover:text-bronze ${
+                            pathname === child.href ? "text-bronze" : "text-ink/80"
+                          }`}
+                        >
+                          {child.label}
+                          <span aria-hidden="true" className="text-bronze opacity-0 transition-opacity group-hover/item:opacity-100">
+                            ↗
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
           <div className="grid flex-1 grid-cols-3 content-start overflow-hidden xl:grid-cols-4">
             {item.children?.map((child, i) => (
               <Link
@@ -303,6 +343,7 @@ function MegaMenu({
               </Link>
             ))}
           </div>
+          )}
         </div>
       </div>
     </div>
@@ -414,18 +455,43 @@ function MobileDrawer({
                       >
                         {t.viewAll} ↗
                       </Link>
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          onClick={onClose}
-                          className={`block py-2 text-[15px] ${
-                            pathname === child.href ? "text-bronze" : "text-ink/80 hover:text-ink"
-                          }`}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                      {item.groups
+                        ? item.groups.map((group) => (
+                            <div key={group.href} className="pt-3">
+                              <Link
+                                href={group.href}
+                                onClick={onClose}
+                                className="flex items-baseline gap-3 py-1 text-[11px] uppercase tracking-[0.14em] text-mid hover:text-ink"
+                              >
+                                <span className="text-bronze">{group.num}</span>
+                                {group.label}
+                              </Link>
+                              {group.children.map((child) => (
+                                <Link
+                                  key={child.href}
+                                  href={child.href}
+                                  onClick={onClose}
+                                  className={`block py-1.5 pl-7 text-[15px] ${
+                                    pathname === child.href ? "text-bronze" : "text-ink/80 hover:text-ink"
+                                  }`}
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                            </div>
+                          ))
+                        : item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={onClose}
+                              className={`block py-2 text-[15px] ${
+                                pathname === child.href ? "text-bronze" : "text-ink/80 hover:text-ink"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
                     </div>
                   )}
                 </div>

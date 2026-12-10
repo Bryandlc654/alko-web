@@ -1,22 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DIVISIONS } from "@/lib/divisions";
+import { DIVISIONS, groupByDivision } from "@/lib/divisions";
 import { ROUTES } from "@/lib/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { HOME_COPY } from "@/lib/i18n/home";
+import { localizeSector } from "@/lib/i18n/services-content";
 import type { Sector } from "@/lib/types";
 
 /**
  * Cuatro divisiones en paneles que se expanden al pasar el cursor (escritorio);
- * en móvil y tableta, tarjetas en rejilla. Propuesta 6 · V4.
+ * en móvil y tableta, tarjetas en rejilla. Propuesta 6 · V4. Cada panel lleva a su bloque de
+ * /servicios y enumera sus especialidades (los servicios del panel que le corresponden).
  */
 export default function DivisionsGrid({ sectors, locale = "es" }: { sectors: Sector[]; locale?: Locale }) {
   const t = HOME_COPY[locale].divisions;
-  const slugs = new Set(sectors.map((sector) => sector.slug));
-  const hrefFor = (candidates: string[]) => {
-    const match = candidates.find((slug) => slugs.has(slug));
-    return localizedPath(match ? `${ROUTES.sectors}/${match}` : ROUTES.sectors, locale);
-  };
+  const { groups } = groupByDivision(sectors.map((sector) => localizeSector(sector, locale)));
+  const specialities = (id: string) => groups.find((group) => group.division.id === id)?.sectors ?? [];
 
   return (
     <section id="divisiones" className="bg-paper text-ink">
@@ -38,7 +37,7 @@ export default function DivisionsGrid({ sectors, locale = "es" }: { sectors: Sec
         {DIVISIONS.map((division, i) => (
           <Link
             key={division.id}
-            href={hrefFor(division.sectorSlugs)}
+            href={`${localizedPath(ROUTES.sectors, locale)}#${division.id}`}
             aria-label={`${t.explore} ${division.name}`}
             className={`div-panel group relative aspect-[4/5] overflow-hidden bg-ink text-paper sm:aspect-[3/4] lg:aspect-auto ${
               i < DIVISIONS.length - 1 ? "lg:border-r lg:border-paper/20" : ""
@@ -61,6 +60,11 @@ export default function DivisionsGrid({ sectors, locale = "es" }: { sectors: Sec
             <div className="div-panel-body absolute inset-x-6 bottom-6 lg:bottom-8">
               <h3 className="display-title text-3xl lg:text-4xl">{division.name}</h3>
               <p className="mt-3 max-w-xs text-sm text-paper/80">{t.desc[division.id]}</p>
+              {specialities(division.id).length > 0 && (
+                <p className="mt-4 max-w-xs text-[10px] uppercase leading-relaxed tracking-[0.16em] text-paper/60">
+                  {specialities(division.id).map((sector) => sector.title).join(" · ")}
+                </p>
+              )}
               <span className="mt-6 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
                 {t.exploreDivision} <span aria-hidden="true">↗</span>
               </span>

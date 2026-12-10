@@ -984,7 +984,7 @@ export default function LiveEditor({
                   </h2>
                   <div className="mt-2 font-mono text-[11px] tracking-[0.25em] text-stone-500 uppercase">
                     <InlineText
-                      value={content.procesoSubtitulo || "SECUENCIA DE COORDINACIÓN INTEGRAL · 6 FASES · 1 EQUIPO"}
+                      value={content.procesoSubtitulo || "SECUENCIA DE COORDINACIÓN INTEGRAL · 5 ETAPAS · 1 EQUIPO"}
                       onChange={(val) => updateField("procesoSubtitulo", val)}
                       placeholder="Subtítulo del proceso..."
                     />
@@ -2034,7 +2034,7 @@ export default function LiveEditor({
                       </h2>
                       <div className="mt-2 font-mono text-[11px] tracking-[0.25em] text-stone-500 uppercase">
                         <InlineText
-                          value={content.procesoSubtitulo || "SECUENCIA DE COORDINACIÓN INTEGRAL · 6 FASES · 1 EQUIPO"}
+                          value={content.procesoSubtitulo || "SECUENCIA DE COORDINACIÓN INTEGRAL · 5 ETAPAS · 1 EQUIPO"}
                           onChange={(val) => updateField("procesoSubtitulo", val)}
                           placeholder="Subtítulo del proceso..."
                         />

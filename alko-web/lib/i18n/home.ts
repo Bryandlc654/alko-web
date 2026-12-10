@@ -11,7 +11,7 @@ const es = {
   meta: {
     title: "Reformas integrales y construcción en Madrid | ALKO",
     description:
-      "Reformas integrales de viviendas, oficinas y locales en Madrid. Un único equipo de proyecto a entrega, con presupuesto cerrado y plazo por escrito.",
+      "Reformas integrales de viviendas, oficinas y locales en Madrid. Un único equipo de proyecto a entrega, con presupuesto detallado según alcance definido, planificación y seguimiento.",
   },
   /** Sufijo del origen de los formularios (para saber desde qué idioma llega el lead). */
   sourceSuffix: "",
@@ -83,7 +83,7 @@ const es = {
     eyebrow: "03 / Método ALKO",
     titleA: "Cinco etapas.",
     titleB: "Una sola dirección.",
-    text: "Del primer encuentro a la entrega, cada fase tiene responsables, criterios y documentación.",
+    text: "Del primer encuentro a la entrega, cada etapa tiene responsables, criterios y documentación.",
     cta: "Conocer nuestro método",
     steps: [
       {
@@ -148,7 +148,7 @@ const en: HomeCopy = {
   meta: {
     title: "Renovation and construction company in Madrid | ALKO",
     description:
-      "Full renovations of homes, offices and commercial spaces in Madrid. One team from design to handover, with a fixed price and a written schedule.",
+      "Full renovations of homes, offices and commercial spaces in Madrid. One team from design to handover, with a detailed quote based on the defined scope, planning and monitoring.",
   },
   sourceSuffix: " · EN",
   hero: {

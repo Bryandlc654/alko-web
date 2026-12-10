@@ -14,7 +14,7 @@ export const SERVICES_EN: Record<string, { title: string; description: string }>
   },
   retail: {
     title: "Retail",
-    description: "Shops, boutiques and showrooms where brand image and opening dates are non-negotiable.",
+    description: "Shops, boutiques and showrooms where brand image and opening dates drive every decision.",
   },
   hospitality: {
     title: "Hospitality",
