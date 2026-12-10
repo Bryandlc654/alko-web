@@ -62,7 +62,6 @@ export default async function AboutPage({ locale }: { locale: Locale }) {
     panel.cifras && panel.cifras.length > 0
       ? panel.cifras
       : [
-          { valor: "1996", etiqueta: "Construyendo y reformando en Madrid" },
           { valor: "1", etiqueta: "Interlocutor para todo el proyecto" },
           sectors.length > 0 && { valor: String(sectors.length), etiqueta: "Servicios y sectores especializados" },
           METHOD_STEPS.length > 0 && { valor: String(METHOD_STEPS.length), etiqueta: "Fases de control por obra" },
@@ -131,7 +130,7 @@ export default async function AboutPage({ locale }: { locale: Locale }) {
 
   const destacado = projects[0] && localizeProject(projects[0], locale);
   const path = localizedPath(ROUTES.company, locale);
-  // Año de fundación, si figura entre las cifras (p. ej. «1996»).
+  // Año de fundación, solo si una cifra del panel es un año (pendiente de que ALKO lo confirme).
   const fundacion = baseCifras.find((x) => /^(19|20)\d{2}$/.test(x.valor.trim()))?.valor.trim();
   const jsonLd = pageJsonLd({
     type: "AboutPage",
@@ -226,7 +225,7 @@ export default async function AboutPage({ locale }: { locale: Locale }) {
 
       {/* 02 · Cifras */}
       <EditorialSection number="02" label={t.figuresLabel} tone="ink">
-        <dl className={`grid grid-cols-1 border-t border-paper/15 sm:grid-cols-2 ${cifras.length >= 4 ? "xl:grid-cols-4" : ""}`}>
+        <dl className={`grid grid-cols-1 border-t border-paper/15 sm:grid-cols-2 ${cifras.length >= 4 ? "xl:grid-cols-4" : cifras.length === 3 ? "xl:grid-cols-3" : ""}`}>
           {cifras.map((cifra, i) => (
             <div
               key={cifra.etiqueta + i}

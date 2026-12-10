@@ -9,9 +9,9 @@ import type { Locale } from "@/lib/i18n";
  */
 const es = {
   meta: {
-    title: "ALKO, empresa de reformas integrales en Madrid desde 1996",
+    title: "ALKO, empresa de construcción y reformas integrales en Madrid",
     description:
-      "Empresa de reformas integrales y construcción en Madrid desde 1996: un único equipo responde de proyecto, compras, instalaciones y acabados hasta la entrega.",
+      "Experiencia técnica en proyectos de construcción y reforma en Madrid: un único equipo responde de proyecto, compras, instalaciones y acabados hasta la entrega.",
   },
   breadcrumb: "Nosotros",
   eyebrow: "Estudio",
@@ -68,7 +68,7 @@ const en: AboutCopy = {
   meta: {
     title: "About ALKO, renovation and construction company in Madrid",
     description:
-      "Renovation and construction company in Madrid since 1996: one team takes responsibility for design, procurement, building services and finishes through to handover.",
+      "Technical experience in construction and renovation projects in Madrid: one team takes responsibility for design, procurement, building services and finishes through to handover.",
   },
   breadcrumb: "About",
   eyebrow: "Studio",
@@ -89,7 +89,7 @@ const en: AboutCopy = {
   content: {
     headerTitulo: "Architecture.\nConstruction.\nIntegrated management.",
     headerDescripcion: "Construction and full renovation studio in Madrid. Fewer hand-offs, more control.",
-    introTag: "About ALKO · Since 1996",
+    introTag: "About ALKO · Technical experience in construction and renovation projects",
     introTitulo: "One standard for every project.",
     introLead:
       "We build and renovate spaces you would want to live and work in, with a single person in charge from the first visit to handover.",
@@ -98,7 +98,6 @@ const en: AboutCopy = {
     introCol2:
       "Full renovations, new builds and fit-outs of homes, offices and commercial spaces, with no middlemen and no surprises.",
     cifras: {
-      "Construyendo y reformando en Madrid": "Building and renovating in Madrid",
       "Interlocutor para todo el proyecto": "Point of contact for the whole project",
       "Servicios y sectores especializados": "Specialist services and sectors",
       "Fases de control por obra": "Control stages per project",
