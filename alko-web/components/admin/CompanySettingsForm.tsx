@@ -16,6 +16,7 @@ import {
   Share2,
 } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { mapsUrl } from "@/lib/address";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -124,7 +125,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
 
   const whatsappClean = settings.whatsapp.replace(/[^\d]/g, "");
   const telClean = settings.telefono.replace(/[^+\d]/g, "");
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.direccion)}`;
+  const mapsHref = mapsUrl(settings.direccion);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
@@ -257,7 +258,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   </label>
                   {settings.direccion && (
                     <a
-                      href={mapsUrl}
+                      href={mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[11px] text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 font-medium"
@@ -271,7 +272,7 @@ export default function CompanySettingsForm({ initialSettings }: CompanySettings
                   type="text"
                   value={settings.direccion}
                   onChange={(e) => handleChange("direccion", e.target.value)}
-                  placeholder="Calle Velázquez 12, 28001 Madrid"
+                  placeholder="Calle de Velázquez, 27, 1.º izquierda, 28001 Madrid"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
               </div>

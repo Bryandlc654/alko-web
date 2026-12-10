@@ -12,6 +12,7 @@ import Positioning from "@/components/home/Positioning";
 import TeamSplit from "@/components/home/TeamSplit";
 import FinalContact from "@/components/sections/FinalContact";
 import Materials from "@/components/sections/Materials";
+import { postalAddress } from "@/lib/address";
 import { HOME_FAQ_BY_LOCALE } from "@/lib/faq";
 import { HOME_PATHS, LOCALE_META, localizedPath, type Locale } from "@/lib/i18n";
 import { HOME_COPY } from "@/lib/i18n/home";
@@ -62,7 +63,6 @@ function homeJsonLd(settings: SiteSettings, sectors: Sector[], locale: Locale) {
   // En inglés, los servicios con sus nombres de lib/i18n/services (el panel solo los tiene en castellano).
   const serviceName = (s: Sector) => (locale === "en" && SERVICES_EN[s.slug]?.title) || s.title;
   const services = sectors.map(serviceName);
-  const postalCode = settings.direccion?.match(/\b\d{5}\b/)?.[0];
   const sameAs = [settings.instagram, settings.facebook].filter((u) => /^https?:\/\//.test(u ?? ""));
   const business = {
     "@type": "GeneralContractor",
@@ -75,16 +75,7 @@ function homeJsonLd(settings: SiteSettings, sectors: Sector[], locale: Locale) {
     image: `${SITE.url}${OG_IMAGE.url}`,
     ...(settings.telefono && { telephone: settings.telefono }),
     ...(settings.email && { email: settings.email }),
-    ...(settings.direccion && {
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: settings.direccion.split(",")[0].trim(),
-        ...(postalCode && { postalCode }),
-        addressLocality: "Madrid",
-        addressRegion: "Comunidad de Madrid",
-        addressCountry: "ES",
-      },
-    }),
+    ...(settings.direccion && { address: postalAddress(settings.direccion) }),
     areaServed: [
       { "@type": "City", name: "Madrid" },
       { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
