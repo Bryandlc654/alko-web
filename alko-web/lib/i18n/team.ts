@@ -6,6 +6,9 @@ import type { Locale } from "@/lib/i18n";
  * En castellano mandan los textos del panel (estos son los de respaldo). En inglés no hay panel:
  * se usan estos, los nombres de las personas salen del panel y su función se traduce con `roles`
  * (una función que no esté en la lista se muestra tal cual).
+ *
+ * Mientras el panel no tenga personas cargadas, la página presenta el equipo por `departments`
+ * (sin nombres personales).
  */
 const es = {
   meta: {
@@ -23,7 +26,7 @@ const es = {
     alt: "Jefe de obra de ALKO revisando planos con el equipo en obra",
     caption: "El equipo, en obra",
   },
-  stats: { people: "Profesionales", lead: "Dirección de obra" },
+  stats: { people: "Profesionales", departments: "Departamentos", lead: "Dirección de obra" },
   philosophy: {
     label: "Cómo trabajamos",
     title: "Menos compartimentos. Más equipo.",
@@ -34,6 +37,18 @@ const es = {
     tag: "Nuestro equipo",
     title: "Nuestros profesionales",
     intro: "Perfiles que comparten un mismo criterio constructivo y una sola dirección de obra.",
+  },
+  departments: {
+    title: "Un equipo, seis áreas",
+    intro: "Cada área aporta su especialidad bajo una sola dirección de obra, con un mismo criterio constructivo de principio a fin.",
+    items: [
+      { title: "Dirección técnica", text: "Planificación, control de costes y plazos, y una única responsabilidad sobre el proyecto." },
+      { title: "Arquitectura", text: "Proyecto, distribución y definición de soluciones constructivas y acabados." },
+      { title: "Jefatura de obra", text: "Coordinación diaria de los oficios en obra, calidad de ejecución y seguridad." },
+      { title: "Instalaciones", text: "Electricidad, fontanería, climatización y sistemas técnicos, integrados desde el proyecto." },
+      { title: "Compras y materiales", text: "Selección de proveedores, pedidos y logística de materiales para cumplir plazos y calidades." },
+      { title: "Atención al cliente", text: "Un interlocutor que informa del avance y resuelve cada consulta hasta la entrega." },
+    ],
   },
   cta: {
     label: "Siguiente paso",
@@ -63,7 +78,7 @@ const en: TeamCopy = {
     alt: "ALKO site manager reviewing drawings with the team on site",
     caption: "The team, on site",
   },
-  stats: { people: "Professionals", lead: "Site management" },
+  stats: { people: "Professionals", departments: "Departments", lead: "Site management" },
   philosophy: {
     label: "How we work",
     title: "Fewer silos. More team.",
@@ -74,6 +89,18 @@ const en: TeamCopy = {
     tag: "Our team",
     title: "Our professionals",
     intro: "People who share one construction standard and a single site management team.",
+  },
+  departments: {
+    title: "One team, six areas",
+    intro: "Each area brings its own expertise under a single site management team, with one construction standard from start to finish.",
+    items: [
+      { title: "Technical management", text: "Planning, cost and schedule control, and single-point responsibility for the project." },
+      { title: "Architecture", text: "Design, layout and the definition of construction details and finishes." },
+      { title: "Site management", text: "Day-to-day coordination of trades on site, build quality and safety." },
+      { title: "Building services", text: "Electrical, plumbing, HVAC and technical systems, integrated from the design stage." },
+      { title: "Procurement and materials", text: "Supplier selection, ordering and materials logistics to meet deadlines and specifications." },
+      { title: "Client care", text: "One point of contact who reports on progress and answers every question through to handover." },
+    ],
   },
   cta: {
     label: "Next step",

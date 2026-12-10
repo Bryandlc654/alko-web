@@ -372,7 +372,7 @@ export default function TeamManager({ initialMembers }: TeamManagerProps) {
                   <input
                     type="text"
                     required
-                    placeholder="Ej: Alejandro Kort"
+                    placeholder="Ej: Nombre y apellidos"
                     value={editingMember.nombre || ""}
                     onChange={(e) =>
                       setEditingMember((prev) => ({ ...prev, nombre: e.target.value }))
